@@ -1,130 +1,173 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <window>
-	<defaultcontrol>9000</defaultcontrol>
-	<backgroundcolor>background</backgroundcolor>
-	<controls>
-		<include>DefaultBackground</include>
-		<control type="multiimage">
-			<depth>DepthBackground</depth>
-			<include>FullScreenDimensions</include>
-			<aspectratio>scale</aspectratio>
-			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
-			<animation effect="fade" start="0" end="100" time="400" reversible="true" condition="!Window.Previous(SettingsCategory.xml)">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300" reversible="true" condition="!Window.Next(SettingsCategory.xml)">WindowClose</animation>
-			<animation effect="fade" time="400">VisibleChange</animation>
-			<imagepath colordiffuse="35FFFFFF">$INFO[Skin.String(HomeFanart.path)]settings$INFO[Skin.String(HomeFanart.ext)]</imagepath>
-			<visible>!Player.HasMedia + !String.IsEmpty(Skin.String(HomeFanart.path))</visible>
-		</control>
-		<control type="group">
-			<centerleft>50%</centerleft>
-			<width>1600</width>
-			<top>0</top>
-			<bottom>0</bottom>
-			<include>OpenClose_Right</include>
-			<control type="label">
-				<left>0</left>
-				<right>0</right>
-				<top>420</top>
-				<height>400</height>
-				<label>$LOCALIZE[5]</label>
-				<align>center</align>
-				<font>font37</font>
-			</control>
-			<control type="panel" id="9000">
-				<left>0</left>
-				<width>100%</width>
-				<top>120</top>
-				<height>300</height>
-				<onup>Control.SetFocus(9001,$INFO[Container(9000).Position],absolute)</onup>
-				<onup>Down</onup>
-				<ondown>Control.SetFocus(9001,$INFO[Container(9000).Position],absolute)</ondown>
-				<include>SettingsPanel</include>
-				<content>
-					<item>
-						<label>$LOCALIZE[10003]</label>
-						<onclick>ActivateWindow(filemanager)</onclick>
-						<icon>icons/settings/filemanager.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[24001]</label>
-						<onclick>ActivateWindow(addonbrowser)</onclick>
-						<icon>icons/settings/addons.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[138]</label>
-						<onclick>ActivateWindow(systeminfo)</onclick>
-						<icon>icons/settings/sysinfo.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[31067]</label>
-						<onclick>ActivateWindow(eventlog)</onclick>
-						<icon>icons/settings/eventlog.png</icon>
-					</item>
-				</content>
-			</control>
-			<control type="panel" id="9001">
-				<left>0</left>
-				<right>0</right>
-				<top>470</top>
-				<bottom>0</bottom>
-				<onup>Control.SetFocus(9000,$INFO[Container(9001).Position],absolute)</onup>
-				<ondown>Up</ondown>
-				<ondown>Control.SetFocus(9000,$INFO[Container(9001).Position],absolute)</ondown>
-				<include>SettingsPanel</include>
-				<content>
-					<item>
-						<label>$LOCALIZE[14200]</label>
-						<onclick>ActivateWindow(PlayerSettings)</onclick>
-						<icon>icons/settings/player.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[14211]</label>
-						<onclick>ActivateWindow(MediaSettings)</onclick>
-						<icon>icons/settings/media.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[14204]</label>
-						<onclick>ActivateWindow(PVRSettings)</onclick>
-						<icon>icons/settings/livetv.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[14036]</label>
-						<onclick>ActivateWindow(ServiceSettings)</onclick>
-						<icon>icons/settings/network.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[15016]</label>
-						<visible>System.GetBool(gamesgeneral.enable)</visible>
-						<onclick>ActivateWindow(GameSettings)</onclick>
-						<icon>icons/settings/games.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[14206]</label>
-						<onclick>ActivateWindow(InterfaceSettings)</onclick>
-						<icon>icons/settings/interface.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[13200]</label>
-						<onclick>ActivateWindow(Profiles)</onclick>
-						<icon>icons/settings/profiles.png</icon>
-					</item>
-					<item>
-						<label>$LOCALIZE[13000]</label>
-						<onclick>ActivateWindow(SystemSettings)</onclick>
-						<icon>icons/settings/system.png</icon>
-					</item>
-					<item>
-						<label>LibreELEC</label>
-						<onclick>RunAddon(service.libreelec.settings)</onclick>
-						<icon>icons/settings/libreelec.png</icon>
-						<visible>System.AddonIsEnabled(service.libreelec.settings)</visible>
-					</item>
-				</content>
-			</control>
-		</control>
-		<include content="TopBar">
-			<param name="breadcrumbs_label" value="$LOCALIZE[13000]" />
-		</include>
-		<include>BottomBar</include>
-	</controls>
+  <defaultcontrol>9000</defaultcontrol>
+  <backgroundcolor>mdm_background</backgroundcolor>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="mdm_background">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>96</left>
+      <top>64</top>
+      <width>1500</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <label>Kodi settings</label>
+    </control>
+    <control type="label">
+      <left>96</left>
+      <top>140</top>
+      <width>1650</width>
+      <height>50</height>
+      <font>font12</font>
+      <textcolor>grey</textcolor>
+      <label>Player, sound, display and system. Your MDM settings are one step back.</label>
+    </control>
+    <control type="label">
+      <left>96</left>
+      <top>1000</top>
+      <width>1600</width>
+      <height>40</height>
+      <font>font10</font>
+      <textcolor>grey</textcolor>
+      <label>Back to return  ·  Arrow keys or remote to move  ·  Select to choose</label>
+    </control>
+    <control type="panel" id="9000">
+      <left>96</left>
+      <top>250</top>
+      <width>1728</width>
+      <height>690</height>
+      <onup>9000</onup>
+      <ondown>9000</ondown>
+      <onleft>9000</onleft>
+      <onright>9000</onright>
+      <scrolltime>180</scrolltime>
+      <itemlayout width="432" height="220">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>408</width>
+          <height>196</height>
+          <texture colordiffuse="mdm_surface" border="8">mdm/panel.png</texture>
+        </control>
+        <control type="image">
+          <left>28</left>
+          <top>25</top>
+          <width>65</width>
+          <height>65</height>
+          <texture colordiffuse="white">$INFO[ListItem.Icon]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <left>28</left>
+          <top>117</top>
+          <width>352</width>
+          <height>60</height>
+          <font>font13</font>
+          <textcolor>white</textcolor>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+      </itemlayout>
+      <focusedlayout width="432" height="220">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>408</width>
+          <height>196</height>
+          <texture colordiffuse="button_focus" border="8">mdm/panel.png</texture>
+        </control>
+        <control type="image">
+          <left>28</left>
+          <top>25</top>
+          <width>65</width>
+          <height>65</height>
+          <texture colordiffuse="white">$INFO[ListItem.Icon]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <left>28</left>
+          <top>117</top>
+          <width>352</width>
+          <height>60</height>
+          <font>font13</font>
+          <textcolor>white</textcolor>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+      </focusedlayout>
+      <content>
+        <item>
+          <label>$LOCALIZE[10003]</label>
+          <onclick>ActivateWindow(filemanager)</onclick>
+          <icon>icons/settings/filemanager.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[24001]</label>
+          <onclick>ActivateWindow(addonbrowser)</onclick>
+          <icon>icons/settings/addons.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[138]</label>
+          <onclick>ActivateWindow(systeminfo)</onclick>
+          <icon>icons/settings/sysinfo.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[31067]</label>
+          <onclick>ActivateWindow(eventlog)</onclick>
+          <icon>icons/settings/eventlog.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[14200]</label>
+          <onclick>ActivateWindow(PlayerSettings)</onclick>
+          <icon>icons/settings/player.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[14211]</label>
+          <onclick>ActivateWindow(MediaSettings)</onclick>
+          <icon>icons/settings/media.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[14204]</label>
+          <onclick>ActivateWindow(PVRSettings)</onclick>
+          <icon>icons/settings/livetv.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[14036]</label>
+          <onclick>ActivateWindow(ServiceSettings)</onclick>
+          <icon>icons/settings/network.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[15016]</label>
+          <visible>System.GetBool(gamesgeneral.enable)</visible>
+          <onclick>ActivateWindow(GameSettings)</onclick>
+          <icon>icons/settings/games.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[14206]</label>
+          <onclick>ActivateWindow(InterfaceSettings)</onclick>
+          <icon>icons/settings/interface.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[13200]</label>
+          <onclick>ActivateWindow(Profiles)</onclick>
+          <icon>icons/settings/profiles.png</icon>
+        </item>
+        <item>
+          <label>$LOCALIZE[13000]</label>
+          <onclick>ActivateWindow(SystemSettings)</onclick>
+          <icon>icons/settings/system.png</icon>
+        </item>
+        <item>
+          <label>LibreELEC</label>
+          <onclick>RunAddon(service.libreelec.settings)</onclick>
+          <icon>icons/settings/libreelec.png</icon>
+          <visible>System.AddonIsEnabled(service.libreelec.settings)</visible>
+        </item>
+      </content>
+    </control>
+  </controls>
 </window>

@@ -1,0 +1,52 @@
+{
+  "midnight-amethyst": {
+    "name": "Midnight Amethyst",
+    "description": "The MDM Flix default. Near-black cinema with signature purple.",
+    "bg": "0B0A10",
+    "surface": "18151F",
+    "raised": "26212F",
+    "accent": "8754CF",
+    "muted": "BBB5C8",
+    "selected": "CBA6FF"
+  },
+  "midnight": {
+    "name": "Midnight",
+    "description": "Deep charcoal with a warm crimson accent.",
+    "bg": "101014",
+    "surface": "1C1C22",
+    "raised": "292930",
+    "accent": "B91C36",
+    "muted": "BCBCC8",
+    "selected": "FF94A7"
+  },
+  "amethyst": {
+    "name": "Amethyst",
+    "description": "A richer violet atmosphere with soft lilac highlights.",
+    "bg": "140E20",
+    "surface": "231A31",
+    "raised": "32253F",
+    "accent": "8754CF",
+    "muted": "C3B8CF",
+    "selected": "D2B0FF"
+  },
+  "slate": {
+    "name": "Slate",
+    "description": "Cool charcoal, quiet blue and clean white type.",
+    "bg": "0D1119",
+    "surface": "182130",
+    "raised": "263347",
+    "accent": "3164AC",
+    "muted": "B7C2D4",
+    "selected": "9BC7FF"
+  },
+  "emerald": {
+    "name": "Emerald",
+    "description": "Dark forest tones with a restrained teal accent.",
+    "bg": "0B1413",
+    "surface": "162522",
+    "raised": "243933",
+    "accent": "226D5B",
+    "muted": "B1CAC2",
+    "selected": "8CDEC8"
+  }
+}

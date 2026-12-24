@@ -1,3 +1,37 @@
+# MDM Skin 0.4.0 — Midnight Amethyst
+
+Full mode follows the supplied Netflix reference: top navigation, portrait
+posters beside a wide selected card, compact season/episode/title subtext and
+time remaining. Continue Watching bars use the chosen theme accent. The header
+and card stay inside the same focusable row, so scrolling cannot clip its title. Five-second muted previews play in the selected card; UP-to-watch keeps
+the existing Flix playback handshake. Title-matched TMDB wordmarks load in the
+existing background artwork worker after two seconds of settled focus. Missing
+wordmarks use a readable title; no result from another title can be displayed. Balanced, Light and Basic remain device-friendly choices.
+
+Midnight Amethyst is the default: near black and MDM Flix purple. Midnight,
+Amethyst, Slate and Emerald are available in Settings > Appearance > Colour
+theme. The first launch offers the chooser once. Cancelling keeps the default.
+Theme selection changes Kodi's native skin colour setting; it never changes
+accounts, source preferences, progress, subtitles or the selected home mode.
+
+The MDM settings hub links Appearance, Setup, Flix, Subtitles, Library, Add-ons,
+Kodi settings and home shortcuts. Native settings, keyboards, browsing, player
+panels and dialogs share the dark surfaces, purple focus and flat MDM furniture.
+Full uses a compact add-on version footer; the other modes retain the header
+ribbon. Versions remain visible by default and can be hidden in Appearance. Reduce motion keeps final positions with instant home transitions.
+
+Flix title and episode dialogs have active-skin overrides with their existing
+IDs and actions. Third-party add-ons with their own forced fallback dialogs and
+the Amazon system keyboard are outside Kodi skin styling.
+
+The skin is an attributed derivative. Estuary's native control contracts and
+platform functions remain; its shared visual furniture is restyled. Historical
+release notes below describe previous versions, not current limitations.
+FOUNDATION.json records the original upstream baseline, not a promise that
+those files are unchanged. See DESIGN.md and ATTRIBUTION.md.
+
+---
+
 # MDM Skin 0.2.0 — Kodi 22 development
 
 Install from MDM Repo (Development), then Settings > Interface > Skin > MDM Skin. Kodi asks whether to keep the skin; if the home is not usable, let its confirmation expire to return to the previous skin. Settings remains on the home sidebar. Return to Estuary through Interface > Skin at any time.

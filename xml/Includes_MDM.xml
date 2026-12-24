@@ -9,12 +9,10 @@
     <value>MDM Repo</value>
   </variable>
   <variable name="MDMHomeAccent">
-    <value condition="!String.IsEmpty(Window(home).Property(mdm_home_accent))">$INFO[Window(home).Property(mdm_home_accent)]</value>
-    <value>FFE50914</value>
+    <value>mdm_accent</value>
   </variable>
   <variable name="MDMHomeAccentText">
-    <value condition="!String.IsEmpty(Window(home).Property(mdm_home_accent_text))">$INFO[Window(home).Property(mdm_home_accent_text)]</value>
-    <value>FFFFFFFF</value>
+    <value>mdm_on_accent</value>
   </variable>
   <include name="MDMInstalledVersion">
     <definition>
@@ -41,58 +39,59 @@
       <top>0</top>
       <width>1920</width>
       <height>125</height>
-      <texture colordiffuse="E6101014">colors/white.png</texture>
+      <texture colordiffuse="mdm_background">colors/white.png</texture>
+      <visible>!Skin.HasSetting(device_mdm_hide_versions)</visible>
     </control>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="plugin.video.mdm.flix" />
       <param name="name" value="Flix" />
       <param name="color" value="FFC78CFF" />
       <param name="left" value="350" />
       <param name="top" value="42" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="script.mdm.link" />
       <param name="name" value="Link" />
       <param name="color" value="FFF2E85E" />
       <param name="left" value="632" />
       <param name="top" value="42" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="script.mdm.core" />
       <param name="name" value="Core" />
       <param name="color" value="FF88ACFF" />
       <param name="left" value="914" />
       <param name="top" value="42" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="script.mdm.conf" />
       <param name="name" value="Conf" />
       <param name="color" value="FF9DE76D" />
       <param name="left" value="1196" />
       <param name="top" value="42" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="skin.mdm.skin" />
       <param name="name" value="Skin" />
       <param name="color" value="FFFFAB68" />
       <param name="left" value="350" />
       <param name="top" value="76" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="service.subtitles.mdm.subs" />
       <param name="name" value="Subs" />
       <param name="color" value="FF00CFC3" />
       <param name="left" value="632" />
       <param name="top" value="76" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="repository.mdm.repo" />
       <param name="name" value="Repo" />
       <param name="color" value="FFFF8188" />
       <param name="left" value="914" />
       <param name="top" value="76" />
     </include>
-    <include content="MDMInstalledVersion">
+    <include content="MDMInstalledVersion" condition="!Skin.HasSetting(device_mdm_hide_versions)">
       <param name="id" value="repository.mdm.repo.dev" />
       <param name="name" value="Dev Repo" />
       <param name="color" value="FFFF8188" />
@@ -109,6 +108,7 @@
       <textcolor>FFF0F0F0</textcolor>
       <label>[COLOR FF88ACFF]Voice helper[/COLOR]: $VAR[MDMVoiceHelperVersion]</label>
       <visible>String.IsEqual(Window(home).Property(mdm_show_voice_helper),true)</visible>
+      <visible>!Skin.HasSetting(device_mdm_hide_versions)</visible>
     </control>
   </include>
   <expression name="mdm_home_browsing">Control.HasFocus(5300) | Control.HasFocus(5500) | Control.HasFocus(5400) | Control.HasFocus(5100) | Control.HasFocus(5200) | Control.HasFocus(5700)</expression>
@@ -200,7 +200,7 @@
           <top>2</top>
           <width>188</width>
           <height>108</height>
-          <texture colordiffuse="$VAR[MDMHomeAccent]">colors/white.png</texture>
+          <texture colordiffuse="mdm_accent">colors/white.png</texture>
           <visible>Control.HasFocus($PARAM[rail])</visible>
         </control>
         <include>MDMHomeCard</include>
@@ -212,16 +212,22 @@
     <param name="after_next" default="false" />
     <param name="shift_with_next" default="0" />
     <definition>
-      <animation effect="fade" start="100" end="0" time="70" reversible="false" condition="$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])">Conditional</animation>
-      <animation effect="slide" end="2000,0" time="0" delay="70" reversible="false" condition="$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])">Conditional</animation>
-      <animation effect="fade" start="0" end="100" time="95" delay="225" reversible="false" condition="!$EXP[mdm_home_browsing] + !String.IsEqual(Window(home).Property(mdm_home_last_rail),$PARAM[rail])">Conditional</animation>
-      <animation effect="slide" end="-178,$PARAM[shift]" time="225" delay="70" tween="sine" easing="inout" condition="$EXP[mdm_home_browsing] + [!$PARAM[after_next] | !$EXP[mdm_home_has_next]]">Conditional</animation>
-      <animation effect="slide" end="-178,$PARAM[shift_with_next]" time="225" delay="70" tween="sine" easing="inout" condition="$EXP[mdm_home_browsing] + $PARAM[after_next] + $EXP[mdm_home_has_next]">Conditional</animation>
+      <animation effect="fade" start="100" end="0" time="70" reversible="false" condition="[$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="fade" start="100" end="0" time="0" reversible="false" condition="[$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="2000,0" time="0" delay="70" reversible="false" condition="[$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="2000,0" time="0" reversible="false" condition="[$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="fade" start="0" end="100" time="95" delay="225" reversible="false" condition="[!$EXP[mdm_home_browsing] + !String.IsEqual(Window(home).Property(mdm_home_last_rail),$PARAM[rail])] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="fade" start="0" end="100" time="0" reversible="false" condition="[!$EXP[mdm_home_browsing] + !String.IsEqual(Window(home).Property(mdm_home_last_rail),$PARAM[rail])] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="-178,$PARAM[shift]" time="225" delay="70" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing] + [!$PARAM[after_next] | !$EXP[mdm_home_has_next]]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="-178,$PARAM[shift]" time="0" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing] + [!$PARAM[after_next] | !$EXP[mdm_home_has_next]]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="-178,$PARAM[shift_with_next]" time="225" delay="70" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing] + $PARAM[after_next] + $EXP[mdm_home_has_next]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="-178,$PARAM[shift_with_next]" time="0" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing] + $PARAM[after_next] + $EXP[mdm_home_has_next]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
     </definition>
   </include>
-  <include name="MDMArtworkHome">
+  <include name="MDMBalancedHome">
     <control type="group">
-      <animation effect="zoom" start="100" end="205" center="1851,125" time="225" delay="70" tween="sine" easing="inout" condition="$EXP[mdm_home_browsing]">Conditional</animation>
+      <animation effect="zoom" start="100" end="205" center="1851,125" time="225" delay="70" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="zoom" start="100" end="205" center="1851,125" time="0" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
       <control type="image">
         <left>1435</left>
         <top>125</top>
@@ -310,7 +316,8 @@
       </control>
     </control>
     <control type="group">
-      <animation effect="slide" end="-340,56" time="225" delay="70" tween="sine" easing="inout" condition="$EXP[mdm_home_browsing]">Conditional</animation>
+      <animation effect="slide" end="-340,56" time="225" delay="70" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="-340,56" time="0" tween="sine" easing="inout" condition="[$EXP[mdm_home_browsing]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
       <control type="label">
         <left>420</left>
         <top>124</top>
@@ -441,7 +448,8 @@
     <control type="group">
       <left>420</left>
       <top>535</top>
-      <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
       <include content="MDMHomeRailMotion">
         <param name="rail" value="5400" />
         <param name="shift" value="155" />
@@ -487,7 +495,8 @@
     <control type="group">
       <left>420</left>
       <top>707</top>
-      <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
       <include content="MDMHomeRailMotion">
         <param name="rail" value="5700" />
         <param name="shift" value="-17" />
@@ -533,7 +542,8 @@
     <control type="group">
       <left>420</left>
       <top>879</top>
-      <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
       <include content="MDMHomeRailMotion">
         <param name="rail" value="5100" />
         <param name="shift" value="-189" />
@@ -579,7 +589,8 @@
     <control type="group">
       <left>420</left>
       <top>1051</top>
-      <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + !Skin.HasSetting(no_slide_animations)">Conditional</animation>
+      <animation effect="slide" end="0,172" time="0" condition="[$EXP[mdm_home_has_next]] + Skin.HasSetting(no_slide_animations)">Conditional</animation>
       <include content="MDMHomeRailMotion">
         <param name="rail" value="5200" />
         <param name="shift" value="-361" />
@@ -751,4 +762,1138 @@
     <value condition="Skin.HasSetting(device_mdm_artwork) + System.AddonIsEnabled(plugin.video.mdm.flix) + System.AddonIsEnabled(script.mdm.core) + System.AddonIsEnabled(script.mdm.link) + !String.IsEmpty(Window(home).Property(mdm_widget_mode))">plugin://plugin.video.mdm.flix/?action=skin_widget&amp;row=christmas&amp;media_type=movie&amp;mode=$INFO[Window(home).Property(mdm_widget_mode)]&amp;artwork=$INFO[Window(home).Property(mdm_artwork_revision)]</value>
     <value />
   </variable>
+  <include name="MDMArtworkHome">
+    <include condition="Skin.HasSetting(device_mdm_cinema)">MDMCinemaHome</include>
+    <include condition="!Skin.HasSetting(device_mdm_cinema)">MDMBalancedHome</include>
+  </include>
+  <include name="MDMCinemaHome">
+    <control type="grouplist" id="5800">
+      <left>80</left>
+      <top>180</top>
+      <width>1770</width>
+      <height>840</height>
+      <itemgap>24</itemgap>
+      <orientation>vertical</orientation>
+      <usecontrolcoords>false</usecontrolcoords>
+      <defaultcontrol>5300</defaultcontrol>
+      <scrolltime tween="sine" easing="out">200</scrolltime>
+      <control type="group">
+        <width>1770</width>
+        <height>460</height>
+        <visible>Integer.IsGreater(Container(5300).NumItems,0) | Container(5300).IsUpdating | !String.IsEqual(Window(home).Property(mdm_rows_ready),true)</visible>
+        <control type="label">
+          <left>4</left>
+          <top>24</top>
+          <width>1750</width>
+          <height>40</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]Continue Watching[/B]</label>
+        </control>
+        <control type="fixedlist" id="5300">
+          <include content="MDMNetflixRailLayout">
+            <param name="rail" value="5300" />
+          </include>
+          <onleft>103</onleft>
+          <onback>103</onback>
+          <content target="videos" limit="12" browse="never">$VAR[MDMWidgetContinueURL]</content>
+          <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active))">103</onup>
+          <ondown condition="Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+          <focusposition>0</focusposition>
+          <movement>0</movement>
+        </control>
+        <control type="videowindow">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5300)</visible>
+        </control>
+        <control type="group">
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5300)</visible>
+          <control type="textbox">
+            <left>17</left>
+            <top>94</top>
+            <width>514</width>
+            <height>110</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5300).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>279</top>
+            <width>538</width>
+            <height>97</height>
+            <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+          </control>
+          <control type="image">
+            <left>23</left>
+            <top>287</top>
+            <width>390</width>
+            <height>72</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[Container(5300).ListItem.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <visible>!String.IsEmpty(Container(5300).ListItem.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <left>23</left>
+            <top>305</top>
+            <width>490</width>
+            <height>64</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5300).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+        </control>
+      </control>
+      <control type="group">
+        <width>1770</width>
+        <height>460</height>
+        <visible>Integer.IsGreater(Container(5500).NumItems,0) | Container(5500).IsUpdating | !String.IsEqual(Window(home).Property(mdm_rows_ready),true)</visible>
+        <control type="label">
+          <left>4</left>
+          <top>24</top>
+          <width>1750</width>
+          <height>40</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]Next Episodes[/B]</label>
+        </control>
+        <control type="fixedlist" id="5500">
+          <include content="MDMNetflixRailLayout">
+            <param name="rail" value="5500" />
+          </include>
+          <onleft>103</onleft>
+          <onback>103</onback>
+          <content target="videos" limit="12" browse="never">$VAR[MDMWidgetNextURL]</content>
+          <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5300).NumItems,0)">103</onup>
+          <ondown condition="Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+          <focusposition>0</focusposition>
+          <movement>0</movement>
+        </control>
+        <control type="videowindow">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5500)</visible>
+        </control>
+        <control type="group">
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5500)</visible>
+          <control type="textbox">
+            <left>17</left>
+            <top>94</top>
+            <width>514</width>
+            <height>110</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5500).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>279</top>
+            <width>538</width>
+            <height>97</height>
+            <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+          </control>
+          <control type="image">
+            <left>23</left>
+            <top>287</top>
+            <width>390</width>
+            <height>72</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[Container(5500).ListItem.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <visible>!String.IsEmpty(Container(5500).ListItem.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <left>23</left>
+            <top>305</top>
+            <width>490</width>
+            <height>64</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5500).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+        </control>
+      </control>
+      <control type="group">
+        <width>1770</width>
+        <height>460</height>
+        <visible>Integer.IsGreater(Container(5400).NumItems,0) | Container(5400).IsUpdating | !String.IsEqual(Window(home).Property(mdm_rows_ready),true)</visible>
+        <control type="label">
+          <left>4</left>
+          <top>24</top>
+          <width>1750</width>
+          <height>40</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]$VAR[MDMHomeListLabel][/B]</label>
+        </control>
+        <control type="fixedlist" id="5400">
+          <include content="MDMNetflixRailLayout">
+            <param name="rail" value="5400" />
+          </include>
+          <onleft>103</onleft>
+          <onback>103</onback>
+          <content target="videos" limit="12" browse="never">$VAR[MDMWidgetListURL]</content>
+          <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">103</onup>
+          <ondown condition="Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+          <focusposition>0</focusposition>
+          <movement>0</movement>
+        </control>
+        <control type="videowindow">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5400)</visible>
+        </control>
+        <control type="group">
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5400)</visible>
+          <control type="textbox">
+            <left>17</left>
+            <top>94</top>
+            <width>514</width>
+            <height>110</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5400).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>279</top>
+            <width>538</width>
+            <height>97</height>
+            <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+          </control>
+          <control type="image">
+            <left>23</left>
+            <top>287</top>
+            <width>390</width>
+            <height>72</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[Container(5400).ListItem.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <visible>!String.IsEmpty(Container(5400).ListItem.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <left>23</left>
+            <top>305</top>
+            <width>490</width>
+            <height>64</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5400).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+        </control>
+      </control>
+      <control type="group">
+        <width>1770</width>
+        <height>460</height>
+        <visible>Integer.IsGreater(Container(5700).NumItems,0) | Container(5700).IsUpdating | !String.IsEqual(Window(home).Property(mdm_rows_ready),true)</visible>
+        <control type="label">
+          <left>4</left>
+          <top>24</top>
+          <width>1750</width>
+          <height>40</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]Christmas films[/B]</label>
+        </control>
+        <control type="fixedlist" id="5700">
+          <include content="MDMNetflixRailLayout">
+            <param name="rail" value="5700" />
+          </include>
+          <onleft>103</onleft>
+          <onback>103</onback>
+          <content target="videos" limit="12" browse="never">$VAR[MDMWidgetChristmasURL]</content>
+          <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">103</onup>
+          <ondown condition="Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+          <focusposition>0</focusposition>
+          <movement>0</movement>
+        </control>
+        <control type="videowindow">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5700)</visible>
+        </control>
+        <control type="group">
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5700)</visible>
+          <control type="textbox">
+            <left>17</left>
+            <top>94</top>
+            <width>514</width>
+            <height>110</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5700).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>279</top>
+            <width>538</width>
+            <height>97</height>
+            <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+          </control>
+          <control type="image">
+            <left>23</left>
+            <top>287</top>
+            <width>390</width>
+            <height>72</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[Container(5700).ListItem.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <visible>!String.IsEmpty(Container(5700).ListItem.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <left>23</left>
+            <top>305</top>
+            <width>490</width>
+            <height>64</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5700).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+        </control>
+      </control>
+      <control type="group">
+        <width>1770</width>
+        <height>460</height>
+        <visible>Integer.IsGreater(Container(5100).NumItems,0) | Container(5100).IsUpdating | !String.IsEqual(Window(home).Property(mdm_rows_ready),true)</visible>
+        <control type="label">
+          <left>4</left>
+          <top>24</top>
+          <width>1750</width>
+          <height>40</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]Trending films[/B]</label>
+        </control>
+        <control type="fixedlist" id="5100">
+          <include content="MDMNetflixRailLayout">
+            <param name="rail" value="5100" />
+          </include>
+          <onleft>103</onleft>
+          <onback>103</onback>
+          <content target="videos" limit="12" browse="never">$VAR[MDMWidgetMovieURL]</content>
+          <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5700).NumItems,0)">5700</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">103</onup>
+          <ondown condition="Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+          <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+          <focusposition>0</focusposition>
+          <movement>0</movement>
+        </control>
+        <control type="videowindow">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5100)</visible>
+        </control>
+        <control type="group">
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5100)</visible>
+          <control type="textbox">
+            <left>17</left>
+            <top>94</top>
+            <width>514</width>
+            <height>110</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5100).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>279</top>
+            <width>538</width>
+            <height>97</height>
+            <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+          </control>
+          <control type="image">
+            <left>23</left>
+            <top>287</top>
+            <width>390</width>
+            <height>72</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[Container(5100).ListItem.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <visible>!String.IsEmpty(Container(5100).ListItem.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <left>23</left>
+            <top>305</top>
+            <width>490</width>
+            <height>64</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5100).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+        </control>
+      </control>
+      <control type="group">
+        <width>1770</width>
+        <height>460</height>
+        <visible>Integer.IsGreater(Container(5200).NumItems,0) | Container(5200).IsUpdating | !String.IsEqual(Window(home).Property(mdm_rows_ready),true)</visible>
+        <control type="label">
+          <left>4</left>
+          <top>24</top>
+          <width>1750</width>
+          <height>40</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]Trending TV[/B]</label>
+        </control>
+        <control type="fixedlist" id="5200">
+          <include content="MDMNetflixRailLayout">
+            <param name="rail" value="5200" />
+          </include>
+          <onleft>103</onleft>
+          <onback>103</onback>
+          <content target="videos" limit="12" browse="never">$VAR[MDMWidgetTVURL]</content>
+          <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5100).NumItems,0)">5100</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+          <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">103</onup>
+          <ondown>noop</ondown>
+          <focusposition>0</focusposition>
+          <movement>0</movement>
+        </control>
+        <control type="videowindow">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5200)</visible>
+        </control>
+        <control type="group">
+          <visible>$EXP[mdm_home_preview_visible] + Control.HasFocus(5200)</visible>
+          <control type="textbox">
+            <left>17</left>
+            <top>94</top>
+            <width>514</width>
+            <height>110</height>
+            <font>font27</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5200).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>279</top>
+            <width>538</width>
+            <height>97</height>
+            <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+          </control>
+          <control type="image">
+            <left>23</left>
+            <top>287</top>
+            <width>390</width>
+            <height>72</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[Container(5200).ListItem.Art(clearlogo)]</texture>
+            <aspectratio>keep</aspectratio>
+            <visible>!String.IsEmpty(Container(5200).ListItem.Art(clearlogo))</visible>
+          </control>
+          <control type="textbox">
+            <left>23</left>
+            <top>305</top>
+            <width>490</width>
+            <height>64</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>[B]$INFO[Container(5200).ListItem.Property(mdm_home_title_fallback)][/B]</label>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control type="label">
+      <left>84</left>
+      <top>240</top>
+      <width>1720</width>
+      <height>80</height>
+      <font>font13</font>
+      <textcolor>grey</textcolor>
+      <label>No titles to show yet. Use Search or Refresh.</label>
+      <visible>String.IsEqual(Window(home).Property(mdm_rows_ready),true) + Integer.IsEqual(Container(5300).NumItems,0) + Integer.IsEqual(Container(5500).NumItems,0) + Integer.IsEqual(Container(5400).NumItems,0) + Integer.IsEqual(Container(5700).NumItems,0) + Integer.IsEqual(Container(5100).NumItems,0) + Integer.IsEqual(Container(5200).NumItems,0)</visible>
+    </control>
+  </include>
+  <variable name="MDMState_device_mdm_hide_versions">
+    <value condition="Skin.HasSetting(device_mdm_hide_versions)">Off</value>
+    <value>On</value>
+  </variable>
+  <variable name="MDMState_no_slide_animations">
+    <value condition="Skin.HasSetting(no_slide_animations)">On</value>
+    <value>Off</value>
+  </variable>
+  <variable name="MDMState_touchmode">
+    <value condition="Skin.HasSetting(touchmode)">On</value>
+    <value>Off</value>
+  </variable>
+  <variable name="MDMState_autoscroll">
+    <value condition="Skin.HasSetting(autoscroll)">On</value>
+    <value>Off</value>
+  </variable>
+  <include name="MDMNetflixRailLayout">
+    <definition>
+      <left>0</left>
+      <top>0</top>
+      <width>1770</width>
+      <height>460</height>
+      <orientation>horizontal</orientation>
+      <onright>noop</onright>
+      <scrolltime tween="sine" easing="out">180</scrolltime>
+      <onfocus>SetProperty(mdm_home_last_rail,$PARAM[rail],home)</onfocus>
+      <onclick condition="!String.IsEmpty(ListItem.Property(mdm_home_title))">RunPlugin($INFO[ListItem.Property(mdm_home_title)])</onclick>
+      <itemlayout width="194" height="460">
+        <control type="image">
+          <left>5</left>
+          <top>79</top>
+          <width>178</width>
+          <height>297</height>
+          <texture colordiffuse="mdm_surface" border="8">mdm/panel.png</texture>
+        </control>
+        <control type="image">
+          <left>5</left>
+          <top>79</top>
+          <width>178</width>
+          <height>297</height>
+          <texture colordiffuse="FFFFFFFF" background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="progress">
+          <left>5</left>
+          <top>378</top>
+          <width>178</width>
+          <height>6</height>
+          <info>ListItem.Property(mdm_home_progress)</info>
+          <visible>!String.IsEmpty(ListItem.Property(mdm_home_progress))</visible>
+          <texturebg colordiffuse="mdm_raised">colors/white.png</texturebg>
+          <midtexture colordiffuse="mdm_accent">colors/white.png</midtexture>
+          <lefttexture />
+          <righttexture />
+          <overlaytexture />
+        </control>
+      </itemlayout>
+      <focusedlayout width="554" height="460">
+        <control type="image">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <texture colordiffuse="mdm_surface" border="8">mdm/panel.png</texture>
+        </control>
+        <control type="image">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <texture colordiffuse="FFFFFFFF" background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <texture colordiffuse="FFFFFFFF" background="true">$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="image">
+          <left>5</left>
+          <top>79</top>
+          <width>538</width>
+          <height>297</height>
+          <texture colordiffuse="FFFFFFFF" background="true">$INFO[ListItem.Art(fanart)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="textbox">
+          <left>17</left>
+          <top>94</top>
+          <width>514</width>
+          <height>110</height>
+          <font>font27</font>
+          <textcolor>white</textcolor>
+          <label>[B]$INFO[ListItem.Property(mdm_home_title_fallback)][/B]</label>
+        </control>
+        <control type="image">
+          <left>5</left>
+          <top>279</top>
+          <width>538</width>
+          <height>97</height>
+          <texture colordiffuse="mdm_background">mdm/fade-bottom.png</texture>
+        </control>
+        <control type="image">
+          <left>23</left>
+          <top>287</top>
+          <width>390</width>
+          <height>72</height>
+          <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(clearlogo)]</texture>
+          <aspectratio>keep</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(clearlogo))</visible>
+        </control>
+        <control type="textbox">
+          <left>23</left>
+          <top>305</top>
+          <width>490</width>
+          <height>64</height>
+          <font>font30_title</font>
+          <textcolor>white</textcolor>
+          <label>[B]$INFO[ListItem.Property(mdm_home_title_fallback)][/B]</label>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>74</top>
+          <width>548</width>
+          <height>307</height>
+          <texture colordiffuse="white" border="8">mdm/focus-border.png</texture>
+          <visible>Control.HasFocus($PARAM[rail])</visible>
+        </control>
+        <control type="progress">
+          <left>5</left>
+          <top>378</top>
+          <width>538</width>
+          <height>6</height>
+          <info>ListItem.Property(mdm_home_progress)</info>
+          <visible>!String.IsEmpty(ListItem.Property(mdm_home_progress))</visible>
+          <texturebg colordiffuse="mdm_raised">colors/white.png</texturebg>
+          <midtexture colordiffuse="mdm_accent">colors/white.png</midtexture>
+          <lefttexture />
+          <righttexture />
+          <overlaytexture />
+        </control>
+        <control type="label">
+          <left>5</left>
+          <top>394</top>
+          <width>538</width>
+          <height>30</height>
+          <font>font10</font>
+          <textcolor>white</textcolor>
+          <label>$INFO[ListItem.Property(mdm_home_subtitle)]</label>
+          <visible>Control.HasFocus($PARAM[rail])</visible>
+        </control>
+        <control type="label">
+          <left>5</left>
+          <top>425</top>
+          <width>538</width>
+          <height>28</height>
+          <font>font10</font>
+          <textcolor>grey</textcolor>
+          <label>$INFO[ListItem.Property(mdm_home_remaining)]</label>
+          <visible>Control.HasFocus($PARAM[rail]) + String.IsEmpty(Window(home).Property(mdm_preview_active))</visible>
+        </control>
+        <control type="label">
+          <left>5</left>
+          <top>425</top>
+          <width>538</width>
+          <height>28</height>
+          <font>font10</font>
+          <textcolor>white</textcolor>
+          <label>[B]Press UP[/B] to watch trailer</label>
+          <visible>Control.HasFocus($PARAM[rail]) + !String.IsEmpty(Window(home).Property(mdm_preview_active))</visible>
+        </control>
+      </focusedlayout>
+    </definition>
+  </include>
+  <include name="MDMLegacyMenu">
+    <control type="group">
+      <animation type="Conditional" condition="[$EXP[mdm_home_browsing]] + !Skin.HasSetting(no_slide_animations)">
+        <effect type="slide" end="-420,0" time="225" delay="70" tween="sine" easing="inout" />
+        <effect type="fade" start="100" end="0" time="225" delay="70" tween="sine" easing="inout" />
+      </animation>
+      <animation type="Conditional" condition="[$EXP[mdm_home_browsing]] + Skin.HasSetting(no_slide_animations)" time="0">
+        <effect type="slide" end="-420,0" time="0" tween="sine" easing="inout" />
+        <effect type="fade" start="100" end="0" time="0" tween="sine" easing="inout" />
+      </animation>
+      <control type="image">
+        <left>40</left>
+        <top>145</top>
+        <width>380</width>
+        <height>830</height>
+        <texture colordiffuse="mdm_surface" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="button" id="103">
+        <left>60</left>
+        <top>155</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Continue Watching</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup condition="Player.HasMedia">111</onup>
+        <onup condition="!Player.HasMedia">112</onup>
+        <ondown>114</ondown>
+        <onleft>103</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,continue_watching)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5300).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="114">
+        <left>60</left>
+        <top>220</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Next Episodes</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>103</onup>
+        <ondown>105</ondown>
+        <onleft>114</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,next_episodes)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5500).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="105">
+        <left>60</left>
+        <top>285</top>
+        <width>340</width>
+        <height>57</height>
+        <label>$VAR[MDMHomeListLabel]</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>114</onup>
+        <ondown>102</ondown>
+        <onleft>105</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,library_home_list)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5400).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="102">
+        <left>60</left>
+        <top>350</top>
+        <width>120</width>
+        <height>57</height>
+        <label>Search</label>
+        <font>font13</font>
+        <textoffsetx>6</textoffsetx>
+        <align>center</align>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>105</onup>
+        <ondown>116</ondown>
+        <onleft>102</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,search)</onclick>
+        <onright>115</onright>
+      </control>
+      <control type="button" id="115">
+        <left>188</left>
+        <top>350</top>
+        <width>212</width>
+        <height>57</height>
+        <label>Recent searches</label>
+        <font>font12</font>
+        <textoffsetx>6</textoffsetx>
+        <align>center</align>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>105</onup>
+        <ondown>116</ondown>
+        <onleft>102</onleft>
+        <onright>noop</onright>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,recent_searches)</onclick>
+      </control>
+      <control type="button" id="116">
+        <left>60</left>
+        <top>415</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Christmas films</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>102</onup>
+        <ondown>100</ondown>
+        <onleft>116</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,movies_christmas)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5700).NumItems,0)">5700</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5700).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="100">
+        <left>60</left>
+        <top>480</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Films</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>116</onup>
+        <ondown>101</ondown>
+        <onleft>100</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,movies)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5100).NumItems,0)">5100</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5100).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="101">
+        <left>60</left>
+        <top>545</top>
+        <width>340</width>
+        <height>57</height>
+        <label>TV</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>100</onup>
+        <ondown>110</ondown>
+        <onleft>101</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,tvshows)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5200).NumItems,0)">5200</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5200).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="110">
+        <left>60</left>
+        <top>635</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Refresh</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>101</onup>
+        <ondown>113</ondown>
+        <onleft>110</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,refresh_home)</onclick>
+        <onright>noop</onright>
+      </control>
+      <control type="button" id="113">
+        <left>60</left>
+        <top>700</top>
+        <width>340</width>
+        <height>57</height>
+        <label>$VAR[MDMHomeRepositoryLabel]</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>110</onup>
+        <ondown>107</ondown>
+        <onleft>113</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,open_repository)</onclick>
+        <onright>noop</onright>
+      </control>
+      <control type="button" id="107">
+        <left>60</left>
+        <top>765</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Settings</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>113</onup>
+        <ondown>112</ondown>
+        <onleft>107</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,settings_menu)</onclick>
+        <onright>noop</onright>
+      </control>
+      <control type="button" id="112">
+        <left>60</left>
+        <top>830</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Power</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>107</onup>
+        <ondown condition="Player.HasMedia">111</ondown>
+        <ondown condition="!Player.HasMedia">103</ondown>
+        <onleft>112</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>ActivateWindow(shutdownmenu)</onclick>
+        <onright>noop</onright>
+      </control>
+      <control type="button" id="111">
+        <left>60</left>
+        <top>895</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Now playing</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>mdm_on_accent</focusedcolor>
+        <onup>112</onup>
+        <ondown>103</ondown>
+        <onleft>111</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="mdm_accent" border="8">mdm/panel.png</texturefocus>
+        <texturenofocus colordiffuse="00FFFFFF">colors/white.png</texturenofocus>
+        <onclick>Action(FullScreen)</onclick>
+        <visible>Player.HasMedia</visible>
+        <onright>noop</onright>
+      </control>
+    </control>
+  </include>
+  <include name="MDMNetflixMenu">
+    <control type="button" id="102">
+      <left>350</left>
+      <top>42</top>
+      <width>126</width>
+      <height>58</height>
+      <label>Search</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>RunScript(special://skin/default.py,search)</onclick>
+      <onleft>110</onleft>
+      <onright>103</onright>
+      <onup>102</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+    </control>
+    <control type="button" id="103">
+      <left>490</left>
+      <top>42</top>
+      <width>110</width>
+      <height>58</height>
+      <label>Home</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>ActivateWindow(home)</onclick>
+      <onleft>102</onleft>
+      <onright>101</onright>
+      <onup>103</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+    </control>
+    <control type="button" id="101">
+      <left>615</left>
+      <top>42</top>
+      <width>126</width>
+      <height>58</height>
+      <label>Shows</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>RunScript(special://skin/default.py,tvshows)</onclick>
+      <onleft>103</onleft>
+      <onright>100</onright>
+      <onup>101</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0)">noop</ondown>
+    </control>
+    <control type="button" id="100">
+      <left>755</left>
+      <top>42</top>
+      <width>110</width>
+      <height>58</height>
+      <label>Films</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>RunScript(special://skin/default.py,movies)</onclick>
+      <onleft>101</onleft>
+      <onright>105</onright>
+      <onup>100</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+    </control>
+    <control type="button" id="105">
+      <left>880</left>
+      <top>42</top>
+      <width>170</width>
+      <height>58</height>
+      <label>My List</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>RunScript(special://skin/default.py,library_home_list)</onclick>
+      <onleft>100</onleft>
+      <onright>107</onright>
+      <onup>105</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+    </control>
+    <control type="button" id="107">
+      <left>1065</left>
+      <top>42</top>
+      <width>160</width>
+      <height>58</height>
+      <label>Settings</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>RunScript(special://skin/default.py,settings_menu)</onclick>
+      <onleft>105</onleft>
+      <onright>110</onright>
+      <onup>107</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+    </control>
+    <control type="button" id="110">
+      <left>1240</left>
+      <top>42</top>
+      <width>160</width>
+      <height>58</height>
+      <label>Refresh</label>
+      <font>font12</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textoffsetx>0</textoffsetx>
+      <onclick>RunScript(special://skin/default.py,refresh_home)</onclick>
+      <onleft>107</onleft>
+      <onright>102</onright>
+      <onup>110</onup>
+      <onback>103</onback>
+      <texturefocus border="8" colordiffuse="mdm_accent">mdm/panel.png</texturefocus>
+      <texturenofocus />
+      <ondown condition="Integer.IsGreater(Container(5300).NumItems,0)">5300</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+      <ondown condition="!Integer.IsGreater(Container(5300).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+    </control>
+    <control type="label">
+      <left>80</left>
+      <top>1040</top>
+      <width>1770</width>
+      <height>30</height>
+      <font>font10</font>
+      <textcolor>grey</textcolor>
+      <label>[COLOR FFC78CFF]Flix[/COLOR] $INFO[System.AddonVersion(plugin.video.mdm.flix)]  ·  [COLOR FFF2E85E]Link[/COLOR] $INFO[System.AddonVersion(script.mdm.link)]  ·  [COLOR FF88ACFF]Core[/COLOR] $INFO[System.AddonVersion(script.mdm.core)]  ·  [COLOR FF9DE76D]Conf[/COLOR] $INFO[System.AddonVersion(script.mdm.conf)]  ·  [COLOR FFFFAB68]Skin[/COLOR] $INFO[System.AddonVersion(skin.mdm.skin)]  ·  [COLOR FF00CFC3]Subs[/COLOR] $INFO[System.AddonVersion(service.subtitles.mdm.subs)]  ·  [COLOR FFFF8188]Dev Repo[/COLOR] $INFO[System.AddonVersion(repository.mdm.repo.dev)]</label>
+      <visible>!Skin.HasSetting(device_mdm_hide_versions)</visible>
+    </control>
+    <control type="label">
+      <left>1480</left>
+      <top>110</top>
+      <width>380</width>
+      <height>30</height>
+      <font>font10</font>
+      <textcolor>grey</textcolor>
+      <label>Voice helper: $VAR[MDMVoiceHelperVersion]</label>
+      <visible>String.IsEqual(Window(home).Property(mdm_show_voice_helper),true) + !Skin.HasSetting(device_mdm_hide_versions)</visible>
+    </control>
+  </include>
 </includes>

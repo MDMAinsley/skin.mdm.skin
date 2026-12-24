@@ -1,10 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <colors>
-	<color name="primary_background">FF6B1414</color>
-	<color name="secondary_background">33DB2C83</color>
-	<color name="dialog_tint">FF262020</color>
-	<color name="dialog_header_tint">FF940B09</color>
-	<color name="button_focus">FFC40300</color>
-	<color name="button_alt_focus">80C40300</color>
-	<color name="selected">FF24C6C9</color>
+  <color name="primary_background">FF101014</color>
+  <color name="secondary_background">00FFFFFF</color>
+  <color name="dialog_tint">FF1C1C22</color>
+  <color name="dialog_header_tint">FF1C1C22</color>
+  <color name="background">FF101014</color>
+  <color name="bg_image">FF909090</color>
+  <color name="bg_overlay">18FFFFFF</color>
+  <color name="black">FF000000</color>
+  <color name="white">FFF5F3F8</color>
+  <color name="grey">FFBCBCC8</color>
+  <color name="blue">FFFF94A7</color>
+  <color name="red">FFF08B9A</color>
+  <color name="button_focus">FFB91C36</color>
+  <color name="button_alt_focus">FF292930</color>
+  <color name="text_shadow">99000000</color>
+  <color name="border_alpha">55FFFFFF</color>
+  <color name="disabled">FF847C90</color>
+  <color name="selected">FFFF94A7</color>
+  <color name="invalid">FFFF99AC</color>
+  <color name="mdm_background">FF101014</color>
+  <color name="mdm_surface">FF1C1C22</color>
+  <color name="mdm_raised">FF292930</color>
+  <color name="mdm_accent">FFB91C36</color>
+  <color name="mdm_muted">FFBCBCC8</color>
+  <color name="mdm_on_accent">FFFFFFFF</color>
+  <color name="mdm_border">FF292930</color>
 </colors>

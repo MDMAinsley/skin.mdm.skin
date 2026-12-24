@@ -11,16 +11,9 @@ import xbmcvfs
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "resources"))
 from adaptive import memory_mb, recommend
+from appearance import ensure_theme, choose_theme, apply_theme
 
 
-ACCENTS = (
-    ("MDM Red", "E50914"),
-    ("Purple", "8754CF"),
-    ("Blue", "317DD4"),
-    ("Teal", "28A99E"),
-    ("Gold", "EAB64D"),
-)
-ACCENT_SETTING = "mdm_home_accent"
 REPO_SETTING = "device_mdm_home_repository"
 REPOSITORIES = {
     "repository.mdm.repo": "Public",
@@ -112,22 +105,6 @@ def open_flix(action):
         xbmc.executebuiltin(f"ActivateWindow(Videos,{FLIX_URL}action={query},return)")
 
 
-def luminance(rgb):
-    channels = (int(rgb[i:i+2],16)/255 for i in (0,2,4))
-    linear = (value/12.92 if value <= .04045 else ((value+.055)/1.055)**2.4 for value in channels)
-    return sum(weight*value for weight,value in zip((.2126,.7152,.0722),linear))
-
-
-def valid_accent(value):
-    return re.fullmatch(r"[0-9A-F]{6}",value) and (luminance(value)+.05)/(luminance("202024")+.05) >= 3
-
-
-def apply_accent(accent):
-    window = xbmcgui.Window(10000)
-    window.setProperty("mdm_home_accent", "FF"+accent)
-    window.setProperty("mdm_home_accent_text", "FFFFFFFF" if luminance(accent)<=.179 else "FF000000")
-
-
 def set_trailer_key():
     window = xbmcgui.Window(10000)
     if xbmc.getCondVisibility("System.Platform.Android"):
@@ -147,26 +124,6 @@ def set_trailer_key():
                       for platform in ("Windows", "OSX", "Linux"))
         key = "keyboard" if desktop else "generic"
     window.setProperty("mdm_trailer_key", key)
-
-
-def choose_accent(current):
-    dialog = xbmcgui.Dialog()
-    choice = dialog.select("Home accent colour",[name for name, _ in ACCENTS]+["Custom hex colour…"])
-    if not 0 <= choice <= len(ACCENTS):
-        return
-    if choice < len(ACCENTS):
-        accent = ACCENTS[choice][1]
-    else:
-        keyboard = xbmc.Keyboard(current,"Home accent colour (six hex digits)")
-        keyboard.doModal()
-        if not keyboard.isConfirmed():
-            return
-        accent = keyboard.getText().strip().lstrip("#").upper()
-        if not valid_accent(accent):
-            dialog.ok("Home accent colour","Enter six hex digits and choose a colour that stands out against the dark home screen.")
-            return
-    xbmc.executebuiltin("Skin.SetString("+ACCENT_SETTING+","+accent+")")
-    apply_accent(accent)
 
 
 def repository_shortcut(action):
@@ -211,7 +168,16 @@ def run():
             xbmc.executebuiltin(f"RunPlugin({FLIX_URL}action=mdblist_home_refresh)")
         xbmc.executebuiltin("ReloadSkin()")
         return
+    if action == "theme":
+        choose_theme()
+        return
+    if action.startswith("theme:"):
+        apply_theme(action.split(":",1)[1])
+        return
     if action == "settings_menu":
+        xbmc.executebuiltin("ActivateWindow(1121)")
+        return
+    if action == "shortcuts":
         options = (
             ("MDM Setup", "RunAddon(script.mdm.conf)"),
             ("Flix settings", "flix_settings"),
@@ -220,14 +186,17 @@ def run():
             ("Add-ons", "ActivateWindow(addonbrowser)"),
             ("Kodi settings", "ActivateWindow(settings)"),
             ("Home list shortcut", "library_home_list_choose"),
-            ("Home accent colour", "accent"),
+            ("Colour theme", "theme"),
             ("Home repository shortcut", "choose_repository"),
+            ("Open MDM repository", "open_repository"),
+            ("Recent searches", "recent_searches"),
+            ("Power", "ActivateWindow(shutdownmenu)"),
         )
         choice = xbmcgui.Dialog().select("Settings", [label for label, _ in options])
         if not 0 <= choice < len(options):
             return
         action = options[choice][1]
-        if action not in ("choose", "flix_settings", "accent", "choose_repository", "library_home", "library_home_list_choose"):
+        if action not in ("choose", "flix_settings", "theme", "choose_repository", "library_home", "library_home_list_choose", "recent_searches", "open_repository"):
             xbmc.executebuiltin(action)
             return
     if action in HOME_ROUTES or action in ("flix_settings", "library_home", "library_home_list_choose"):
@@ -236,16 +205,15 @@ def run():
     repository_shortcut(action)
     if action in ("choose_repository", "open_repository"):
         return
-    accent = xbmc.getInfoLabel("Skin.String("+ACCENT_SETTING+")").upper()
-    if not valid_accent(accent):
-        accent = ACCENTS[0][1]
-    if action == "accent":
-        choose_accent(accent)
+    if action == "theme":
+        choose_theme()
         return
-    apply_accent(accent)
+    if ensure_theme():
+        return
     set_trailer_key()
     window = xbmcgui.Window(10000)
     if not action:
+        window.clearProperty("mdm_rows_ready")
         if not wait_for_updates(startup=not window.getProperty("mdm_home_started")):
             window.setProperty("mdm_widget_mode", "")
             return
@@ -312,18 +280,42 @@ def run():
     window = xbmcgui.Window(10000)
     window.setProperty("mdm_home_mode", effective)
     window.setProperty("mdm_preview_enabled", "true" if effective == "Full" else "false")
-    current = xbmc.getCondVisibility("Skin.HasSetting(device_mdm_artwork)")
-    if bool(current) != desired:
-        xbmc.executebuiltin("Skin.SetBool(device_mdm_artwork)" if desired else "Skin.Reset(device_mdm_artwork)")
-        # Includes are selected on skin load. Read back before requesting a
-        # single reload; a failed setter must not create an endless reload loop.
-        monitor = xbmc.Monitor()
+    flags = {"device_mdm_artwork": desired, "device_mdm_cinema": effective == "Full"}
+    changed = [key for key, enabled in flags.items()
+               if bool(xbmc.getCondVisibility(f"Skin.HasSetting({key})")) != enabled]
+    if changed:
+        for key in changed:
+            command = "Skin.SetBool" if flags[key] else "Skin.Reset"
+            xbmc.executebuiltin(f"{command}({key})", True)
+        # Includes are chosen on load. One reload after both flags settle keeps
+        # Basic -> Full and Full -> Basic from flashing through an interim UI.
         for _ in range(10):
-            if bool(xbmc.getCondVisibility("Skin.HasSetting(device_mdm_artwork)")) == desired:
+            if all(bool(xbmc.getCondVisibility(f"Skin.HasSetting({key})")) == value
+                   for key, value in flags.items()):
                 xbmc.executebuiltin("ReloadSkin()")
-                break
+                return
             if monitor.waitForAbort(0.05):
+                return
+
+    if effective == "Full" and not action:
+        # Hidden empty groups cannot initialize their directory providers.
+        # Keep the stack measurable while providers start, then collapse empty
+        # rows. Native list controls continue to own refresh/cache/loading.
+        ready_after = time.monotonic() + 1.5
+        deadline = ready_after + 10
+        rails = (5300, 5500, 5400, 5700, 5100, 5200)
+        while not monitor.abortRequested() and time.monotonic() < deadline:
+            updating = any(xbmc.getCondVisibility(f"Container({rail}).IsUpdating") for rail in rails)
+            if time.monotonic() >= ready_after and not updating:
                 break
+            if monitor.waitForAbort(0.1):
+                return
+        window.setProperty("mdm_rows_ready", "true")
+
+    if (not action and not xbmc.getCondVisibility("Player.HasMedia")
+            and not xbmc.getCondVisibility("Skin.HasSetting(device_mdm_theme_setup)")):
+        xbmc.executebuiltin("Skin.SetBool(device_mdm_theme_setup)", True)
+        choose_theme()
 
 
 if __name__ == "__main__":

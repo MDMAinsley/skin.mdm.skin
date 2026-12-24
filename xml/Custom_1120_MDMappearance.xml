@@ -1,0 +1,566 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window id="1120">
+  <defaultcontrol>100</defaultcontrol>
+  <backgroundcolor>mdm_background</backgroundcolor>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="mdm_background">colors/white.png</texture>
+    </control>
+    <control type="label">
+      <left>96</left>
+      <top>64</top>
+      <width>1500</width>
+      <height>65</height>
+      <font>font45</font>
+      <textcolor>white</textcolor>
+      <label>Choose your look</label>
+    </control>
+    <control type="label">
+      <left>96</left>
+      <top>140</top>
+      <width>1650</width>
+      <height>50</height>
+      <font>font12</font>
+      <textcolor>grey</textcolor>
+      <label>One MDM experience. Five colour palettes. Change it any time in Appearance.</label>
+    </control>
+    <control type="label">
+      <left>96</left>
+      <top>1000</top>
+      <width>1600</width>
+      <height>40</height>
+      <font>font10</font>
+      <textcolor>grey</textcolor>
+      <label>Back to return  ·  Arrow keys or remote to move  ·  Select to choose</label>
+    </control>
+    <control type="button" id="100">
+      <left>96</left>
+      <top>240</top>
+      <width>510</width>
+      <height>116</height>
+      <label>Midnight Amethyst</label>
+      <font>font13</font>
+      <textoffsetx>24</textoffsetx>
+      <aligny>center</aligny>
+      <onup>104</onup>
+      <ondown>101</ondown>
+      <onleft>100</onleft>
+      <onright>100</onright>
+      <onclick>RunScript(special://skin/default.py,theme:midnight-amethyst)</onclick>
+      <texturefocus border="8" colordiffuse="button_focus">mdm/panel.png</texturefocus>
+      <texturenofocus border="8" colordiffuse="mdm_surface">mdm/panel.png</texturenofocus>
+    </control>
+    <control type="group">
+      <visible>Control.HasFocus(100)</visible>
+      <control type="image">
+        <left>670</left>
+        <top>240</top>
+        <width>1154</width>
+        <height>676</height>
+        <texture colordiffuse="FF0B0A10" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>286</top>
+        <width>1074</width>
+        <height>294</height>
+        <texture colordiffuse="FF26212F" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>750</left>
+        <top>322</top>
+        <width>920</width>
+        <height>70</height>
+        <font>font45</font>
+        <textcolor>white</textcolor>
+        <label>[B]MDM Flix[/B]</label>
+      </control>
+      <control type="textbox">
+        <left>750</left>
+        <top>414</top>
+        <width>920</width>
+        <height>85</height>
+        <font>font13</font>
+        <textcolor>white</textcolor>
+        <label>The MDM Flix default. Near-black cinema with signature purple.</label>
+      </control>
+      <control type="image">
+        <left>750</left>
+        <top>520</top>
+        <width>184</width>
+        <height>8</height>
+        <texture colordiffuse="FF8754CF">colors/white.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>610</top>
+        <width>1000</width>
+        <height>50</height>
+        <font>font27</font>
+        <textcolor>white</textcolor>
+        <label>[B]Made for your next great watch.[/B]</label>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF8754CF" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>980</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF18151F" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1250</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF18151F" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1520</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF18151F" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>848</top>
+        <width>1040</width>
+        <height>45</height>
+        <font>font10</font>
+        <textcolor>FFBBB5C8</textcolor>
+        <label>Your accounts and playback preferences stay as you set them.</label>
+      </control>
+    </control>
+    <control type="button" id="101">
+      <left>96</left>
+      <top>380</top>
+      <width>510</width>
+      <height>116</height>
+      <label>Midnight</label>
+      <font>font13</font>
+      <textoffsetx>24</textoffsetx>
+      <aligny>center</aligny>
+      <onup>100</onup>
+      <ondown>102</ondown>
+      <onleft>101</onleft>
+      <onright>101</onright>
+      <onclick>RunScript(special://skin/default.py,theme:midnight)</onclick>
+      <texturefocus border="8" colordiffuse="button_focus">mdm/panel.png</texturefocus>
+      <texturenofocus border="8" colordiffuse="mdm_surface">mdm/panel.png</texturenofocus>
+    </control>
+    <control type="group">
+      <visible>Control.HasFocus(101)</visible>
+      <control type="image">
+        <left>670</left>
+        <top>240</top>
+        <width>1154</width>
+        <height>676</height>
+        <texture colordiffuse="FF101014" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>286</top>
+        <width>1074</width>
+        <height>294</height>
+        <texture colordiffuse="FF292930" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>750</left>
+        <top>322</top>
+        <width>920</width>
+        <height>70</height>
+        <font>font45</font>
+        <textcolor>white</textcolor>
+        <label>[B]MDM Flix[/B]</label>
+      </control>
+      <control type="textbox">
+        <left>750</left>
+        <top>414</top>
+        <width>920</width>
+        <height>85</height>
+        <font>font13</font>
+        <textcolor>white</textcolor>
+        <label>Deep charcoal with a warm crimson accent.</label>
+      </control>
+      <control type="image">
+        <left>750</left>
+        <top>520</top>
+        <width>184</width>
+        <height>8</height>
+        <texture colordiffuse="FFB91C36">colors/white.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>610</top>
+        <width>1000</width>
+        <height>50</height>
+        <font>font27</font>
+        <textcolor>white</textcolor>
+        <label>[B]Made for your next great watch.[/B]</label>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FFB91C36" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>980</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF1C1C22" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1250</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF1C1C22" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1520</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF1C1C22" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>848</top>
+        <width>1040</width>
+        <height>45</height>
+        <font>font10</font>
+        <textcolor>FFBCBCC8</textcolor>
+        <label>Your accounts and playback preferences stay as you set them.</label>
+      </control>
+    </control>
+    <control type="button" id="102">
+      <left>96</left>
+      <top>520</top>
+      <width>510</width>
+      <height>116</height>
+      <label>Amethyst</label>
+      <font>font13</font>
+      <textoffsetx>24</textoffsetx>
+      <aligny>center</aligny>
+      <onup>101</onup>
+      <ondown>103</ondown>
+      <onleft>102</onleft>
+      <onright>102</onright>
+      <onclick>RunScript(special://skin/default.py,theme:amethyst)</onclick>
+      <texturefocus border="8" colordiffuse="button_focus">mdm/panel.png</texturefocus>
+      <texturenofocus border="8" colordiffuse="mdm_surface">mdm/panel.png</texturenofocus>
+    </control>
+    <control type="group">
+      <visible>Control.HasFocus(102)</visible>
+      <control type="image">
+        <left>670</left>
+        <top>240</top>
+        <width>1154</width>
+        <height>676</height>
+        <texture colordiffuse="FF140E20" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>286</top>
+        <width>1074</width>
+        <height>294</height>
+        <texture colordiffuse="FF32253F" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>750</left>
+        <top>322</top>
+        <width>920</width>
+        <height>70</height>
+        <font>font45</font>
+        <textcolor>white</textcolor>
+        <label>[B]MDM Flix[/B]</label>
+      </control>
+      <control type="textbox">
+        <left>750</left>
+        <top>414</top>
+        <width>920</width>
+        <height>85</height>
+        <font>font13</font>
+        <textcolor>white</textcolor>
+        <label>A richer violet atmosphere with soft lilac highlights.</label>
+      </control>
+      <control type="image">
+        <left>750</left>
+        <top>520</top>
+        <width>184</width>
+        <height>8</height>
+        <texture colordiffuse="FF8754CF">colors/white.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>610</top>
+        <width>1000</width>
+        <height>50</height>
+        <font>font27</font>
+        <textcolor>white</textcolor>
+        <label>[B]Made for your next great watch.[/B]</label>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF8754CF" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>980</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF231A31" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1250</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF231A31" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1520</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF231A31" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>848</top>
+        <width>1040</width>
+        <height>45</height>
+        <font>font10</font>
+        <textcolor>FFC3B8CF</textcolor>
+        <label>Your accounts and playback preferences stay as you set them.</label>
+      </control>
+    </control>
+    <control type="button" id="103">
+      <left>96</left>
+      <top>660</top>
+      <width>510</width>
+      <height>116</height>
+      <label>Slate</label>
+      <font>font13</font>
+      <textoffsetx>24</textoffsetx>
+      <aligny>center</aligny>
+      <onup>102</onup>
+      <ondown>104</ondown>
+      <onleft>103</onleft>
+      <onright>103</onright>
+      <onclick>RunScript(special://skin/default.py,theme:slate)</onclick>
+      <texturefocus border="8" colordiffuse="button_focus">mdm/panel.png</texturefocus>
+      <texturenofocus border="8" colordiffuse="mdm_surface">mdm/panel.png</texturenofocus>
+    </control>
+    <control type="group">
+      <visible>Control.HasFocus(103)</visible>
+      <control type="image">
+        <left>670</left>
+        <top>240</top>
+        <width>1154</width>
+        <height>676</height>
+        <texture colordiffuse="FF0D1119" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>286</top>
+        <width>1074</width>
+        <height>294</height>
+        <texture colordiffuse="FF263347" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>750</left>
+        <top>322</top>
+        <width>920</width>
+        <height>70</height>
+        <font>font45</font>
+        <textcolor>white</textcolor>
+        <label>[B]MDM Flix[/B]</label>
+      </control>
+      <control type="textbox">
+        <left>750</left>
+        <top>414</top>
+        <width>920</width>
+        <height>85</height>
+        <font>font13</font>
+        <textcolor>white</textcolor>
+        <label>Cool charcoal, quiet blue and clean white type.</label>
+      </control>
+      <control type="image">
+        <left>750</left>
+        <top>520</top>
+        <width>184</width>
+        <height>8</height>
+        <texture colordiffuse="FF3164AC">colors/white.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>610</top>
+        <width>1000</width>
+        <height>50</height>
+        <font>font27</font>
+        <textcolor>white</textcolor>
+        <label>[B]Made for your next great watch.[/B]</label>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF3164AC" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>980</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF182130" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1250</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF182130" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1520</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF182130" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>848</top>
+        <width>1040</width>
+        <height>45</height>
+        <font>font10</font>
+        <textcolor>FFB7C2D4</textcolor>
+        <label>Your accounts and playback preferences stay as you set them.</label>
+      </control>
+    </control>
+    <control type="button" id="104">
+      <left>96</left>
+      <top>800</top>
+      <width>510</width>
+      <height>116</height>
+      <label>Emerald</label>
+      <font>font13</font>
+      <textoffsetx>24</textoffsetx>
+      <aligny>center</aligny>
+      <onup>103</onup>
+      <ondown>100</ondown>
+      <onleft>104</onleft>
+      <onright>104</onright>
+      <onclick>RunScript(special://skin/default.py,theme:emerald)</onclick>
+      <texturefocus border="8" colordiffuse="button_focus">mdm/panel.png</texturefocus>
+      <texturenofocus border="8" colordiffuse="mdm_surface">mdm/panel.png</texturenofocus>
+    </control>
+    <control type="group">
+      <visible>Control.HasFocus(104)</visible>
+      <control type="image">
+        <left>670</left>
+        <top>240</top>
+        <width>1154</width>
+        <height>676</height>
+        <texture colordiffuse="FF0B1413" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>286</top>
+        <width>1074</width>
+        <height>294</height>
+        <texture colordiffuse="FF243933" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>750</left>
+        <top>322</top>
+        <width>920</width>
+        <height>70</height>
+        <font>font45</font>
+        <textcolor>white</textcolor>
+        <label>[B]MDM Flix[/B]</label>
+      </control>
+      <control type="textbox">
+        <left>750</left>
+        <top>414</top>
+        <width>920</width>
+        <height>85</height>
+        <font>font13</font>
+        <textcolor>white</textcolor>
+        <label>Dark forest tones with a restrained teal accent.</label>
+      </control>
+      <control type="image">
+        <left>750</left>
+        <top>520</top>
+        <width>184</width>
+        <height>8</height>
+        <texture colordiffuse="FF226D5B">colors/white.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>610</top>
+        <width>1000</width>
+        <height>50</height>
+        <font>font27</font>
+        <textcolor>white</textcolor>
+        <label>[B]Made for your next great watch.[/B]</label>
+      </control>
+      <control type="image">
+        <left>710</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF226D5B" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>980</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF162522" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1250</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF162522" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="image">
+        <left>1520</left>
+        <top>680</top>
+        <width>246</width>
+        <height>138</height>
+        <texture colordiffuse="FF162522" border="8">mdm/panel.png</texture>
+      </control>
+      <control type="label">
+        <left>710</left>
+        <top>848</top>
+        <width>1040</width>
+        <height>45</height>
+        <font>font10</font>
+        <textcolor>FFB1CAC2</textcolor>
+        <label>Your accounts and playback preferences stay as you set them.</label>
+      </control>
+    </control>
+  </controls>
+</window>
