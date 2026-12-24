@@ -111,37 +111,51 @@
       <visible>String.IsEqual(Window(home).Property(mdm_show_voice_helper),true)</visible>
     </control>
   </include>
-  <expression name="mdm_home_browsing">Control.HasFocus(5300) | Control.HasFocus(5500) | Control.HasFocus(5400) | Control.HasFocus(5100) | Control.HasFocus(5200)</expression>
+  <expression name="mdm_home_browsing">Control.HasFocus(5300) | Control.HasFocus(5500) | Control.HasFocus(5400) | Control.HasFocus(5100) | Control.HasFocus(5200) | Control.HasFocus(5700)</expression>
   <expression name="mdm_home_preview_visible">Player.HasVideo + $EXP[mdm_home_browsing] + !String.IsEmpty(Window(home).Property(mdm_preview_active))</expression>
   <expression name="mdm_trailer_key_has_icon">String.IsEqual(Window(home).Property(mdm_trailer_key),keyboard) | String.IsEqual(Window(home).Property(mdm_trailer_key),firetv)</expression>
   <variable name="MDMTrailerUpIcon">
     <value condition="String.IsEqual(Window(home).Property(mdm_trailer_key),firetv)">mdm/up-firetv.png</value>
     <value>mdm/up-keyboard.png</value>
   </variable>
-
   <include name="MDMHomeCard">
     <control type="image">
-      <left>4</left><top>4</top><width>184</width><height>104</height>
+      <left>4</left>
+      <top>4</top>
+      <width>184</width>
+      <height>104</height>
       <texture colordiffuse="FF25252C">colors/white.png</texture>
     </control>
     <control type="image">
-      <left>4</left><top>4</top><width>184</width><height>104</height>
+      <left>4</left>
+      <top>4</top>
+      <width>184</width>
+      <height>104</height>
       <aspectratio>keep</aspectratio>
       <texture background="true">DefaultVideo.png</texture>
       <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + [String.IsEmpty(ListItem.Art(fanart)) | String.IsEqual(Window(home).Property(mdm_home_mode),Light)]</visible>
     </control>
     <control type="image">
-      <left>4</left><top>4</top><width>184</width><height>104</height>
+      <left>4</left>
+      <top>4</top>
+      <width>184</width>
+      <height>104</height>
       <aspectratio>keep</aspectratio>
       <texture background="true">$INFO[ListItem.Art(poster)]</texture>
     </control>
     <control type="image">
-      <left>4</left><top>4</top><width>184</width><height>104</height>
+      <left>4</left>
+      <top>4</top>
+      <width>184</width>
+      <height>104</height>
       <aspectratio>keep</aspectratio>
       <texture background="true">$INFO[ListItem.Art(thumb)]</texture>
     </control>
     <control type="image">
-      <left>4</left><top>4</top><width>184</width><height>104</height>
+      <left>4</left>
+      <top>4</top>
+      <width>184</width>
+      <height>104</height>
       <aspectratio>keep</aspectratio>
       <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
       <visible>!String.IsEqual(Window(home).Property(mdm_home_mode),Light)</visible>
@@ -159,7 +173,6 @@
   </include>
   <include name="MDMHomeRailLayout">
     <definition>
-      <!-- Exactly seven cells. Both ends of the row show complete cards. -->
       <left>0</left>
       <top>35</top>
       <width>1435</width>
@@ -174,7 +187,6 @@
         <include>MDMHomeCard</include>
       </itemlayout>
       <focusedlayout width="205" height="141">
-        <!-- Kodi still uses focusedlayout for a row's remembered card. -->
         <control type="image">
           <left>0</left>
           <top>0</top>
@@ -195,14 +207,11 @@
       </focusedlayout>
     </definition>
   </include>
-
   <expression name="mdm_home_has_next">Integer.IsGreater(Container(5500).NumItems,0)</expression>
-
   <include name="MDMHomeRailMotion">
     <param name="after_next" default="false" />
     <param name="shift_with_next" default="0" />
     <definition>
-      <!-- Fade inactive rails in place before the shared movement starts. Reverse travel has no lead-in delay. -->
       <animation effect="fade" start="100" end="0" time="70" reversible="false" condition="$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])">Conditional</animation>
       <animation effect="slide" end="2000,0" time="0" delay="70" reversible="false" condition="$EXP[mdm_home_browsing] + !Control.HasFocus($PARAM[rail])">Conditional</animation>
       <animation effect="fade" start="0" end="100" time="95" delay="225" reversible="false" condition="!$EXP[mdm_home_browsing] + !String.IsEqual(Window(home).Property(mdm_home_last_rail),$PARAM[rail])">Conditional</animation>
@@ -210,60 +219,93 @@
       <animation effect="slide" end="-178,$PARAM[shift_with_next]" time="225" delay="70" tween="sine" easing="inout" condition="$EXP[mdm_home_browsing] + $PARAM[after_next] + $EXP[mdm_home_has_next]">Conditional</animation>
     </definition>
   </include>
-
   <include name="MDMArtworkHome">
     <control type="group">
       <animation effect="zoom" start="100" end="205" center="1851,125" time="225" delay="70" tween="sine" easing="inout" condition="$EXP[mdm_home_browsing]">Conditional</animation>
-    <control type="image">
-      <left>1435</left><top>125</top><width>416</width><height>234</height>
-      <aspectratio>keep</aspectratio>
-      <fadetime>135</fadetime>
-      <texture background="true">$VAR[MDMFeaturedPoster]</texture>
-    </control>
-    <control type="image">
-      <left>1435</left><top>125</top><width>416</width><height>234</height>
-      <aspectratio>keep</aspectratio>
-      <fadetime>135</fadetime>
-      <texture background="true">$VAR[MDMFeaturedThumb]</texture>
-    </control>
-    <control type="image">
-      <left>1435</left><top>125</top><width>416</width><height>234</height>
-      <aspectratio>keep</aspectratio>
-      <fadetime>135</fadetime>
-      <texture background="true">$VAR[MDMFeaturedArt]</texture>
-      <visible>!String.IsEqual(Window(home).Property(mdm_home_mode),Light)</visible>
-    </control>
+      <control type="image">
+        <left>1435</left>
+        <top>125</top>
+        <width>416</width>
+        <height>234</height>
+        <aspectratio>keep</aspectratio>
+        <fadetime>135</fadetime>
+        <texture background="true">$VAR[MDMFeaturedPoster]</texture>
+      </control>
+      <control type="image">
+        <left>1435</left>
+        <top>125</top>
+        <width>416</width>
+        <height>234</height>
+        <aspectratio>keep</aspectratio>
+        <fadetime>135</fadetime>
+        <texture background="true">$VAR[MDMFeaturedThumb]</texture>
+      </control>
+      <control type="image">
+        <left>1435</left>
+        <top>125</top>
+        <width>416</width>
+        <height>234</height>
+        <aspectratio>keep</aspectratio>
+        <fadetime>135</fadetime>
+        <texture background="true">$VAR[MDMFeaturedArt]</texture>
+        <visible>!String.IsEqual(Window(home).Property(mdm_home_mode),Light)</visible>
+      </control>
     </control>
     <control type="videowindow" id="5600">
-      <left>998</left><top>125</top><width>853</width><height>480</height>
+      <left>998</left>
+      <top>125</top>
+      <width>853</width>
+      <height>480</height>
       <visible>$EXP[mdm_home_preview_visible]</visible>
     </control>
     <control type="group">
       <visible>$EXP[mdm_home_preview_visible]</visible>
       <control type="grouplist" id="5601">
-        <left>998</left><top>617</top><width>853</width><height>42</height>
-        <orientation>horizontal</orientation><align>center</align><itemgap>10</itemgap>
+        <left>998</left>
+        <top>617</top>
+        <width>853</width>
+        <height>42</height>
+        <orientation>horizontal</orientation>
+        <align>center</align>
+        <itemgap>10</itemgap>
         <usecontrolcoords>true</usecontrolcoords>
         <visible>$EXP[mdm_trailer_key_has_icon]</visible>
         <control type="label">
-          <width>114</width><height>42</height>
-          <align>right</align><aligny>center</aligny><font>font12</font>
-          <label>[B]Press UP[/B]</label><textcolor>FFFFFFFF</textcolor>
+          <width>114</width>
+          <height>42</height>
+          <align>right</align>
+          <aligny>center</aligny>
+          <font>font12</font>
+          <label>[B]Press UP[/B]</label>
+          <textcolor>FFFFFFFF</textcolor>
         </control>
         <control type="image">
-          <top>6</top><width>30</width><height>30</height>
-          <aspectratio>keep</aspectratio><texture>$VAR[MDMTrailerUpIcon]</texture>
+          <top>6</top>
+          <width>30</width>
+          <height>30</height>
+          <aspectratio>keep</aspectratio>
+          <texture>$VAR[MDMTrailerUpIcon]</texture>
         </control>
         <control type="label">
-          <width>174</width><height>42</height>
-          <align>left</align><aligny>center</aligny><font>font12</font>
-          <label>to watch trailer</label><textcolor>FFFFFFFF</textcolor>
+          <width>174</width>
+          <height>42</height>
+          <align>left</align>
+          <aligny>center</aligny>
+          <font>font12</font>
+          <label>to watch trailer</label>
+          <textcolor>FFFFFFFF</textcolor>
         </control>
       </control>
       <control type="label">
-        <left>998</left><top>617</top><width>853</width><height>42</height>
-        <align>center</align><aligny>center</aligny><font>font12</font>
-        <label>[B]Press UP[/B] to watch trailer</label><textcolor>FFFFFFFF</textcolor>
+        <left>998</left>
+        <top>617</top>
+        <width>853</width>
+        <height>42</height>
+        <align>center</align>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <label>[B]Press UP[/B] to watch trailer</label>
+        <textcolor>FFFFFFFF</textcolor>
         <visible>!$EXP[mdm_trailer_key_has_icon]</visible>
       </control>
     </control>
@@ -309,13 +351,16 @@
       <animation effect="fade" start="0" end="100" time="95" delay="295" reversible="false">Visible</animation>
     </control>
     <control type="label">
-      <left>242</left><top>897</top><width>1435</width><height>36</height>
-      <font>font10</font><textcolor>FFC8C8CE</textcolor>
+      <left>242</left>
+      <top>897</top>
+      <width>1435</width>
+      <height>36</height>
+      <font>font10</font>
+      <textcolor>FFC8C8CE</textcolor>
       <label>Down to change rows  ·  Back to menu</label>
       <visible>$EXP[mdm_home_browsing] + !String.IsEmpty(Window(home).Property(mdm_preview_active))</visible>
       <animation effect="fade" start="0" end="100" time="95" delay="295" reversible="false">Visible</animation>
     </control>
-
     <control type="group">
       <left>420</left>
       <top>363</top>
@@ -338,14 +383,15 @@
         </include>
         <onleft>103</onleft>
         <onback>103</onback>
+        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetContinueURL]</content>
         <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active))">noop</onup>
         <ondown condition="Integer.IsGreater(Container(5500).NumItems,0)">5500</ondown>
         <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
-        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetContinueURL]</content>
+        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
       </control>
       <control type="label">
         <left>4</left>
@@ -381,14 +427,15 @@
         </include>
         <onleft>114</onleft>
         <onback>114</onback>
+        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetNextURL]</content>
         <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
         <ondown condition="Integer.IsGreater(Container(5400).NumItems,0)">5400</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
-        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetNextURL]</content>
+        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
       </control>
     </control>
     <control type="group">
@@ -416,14 +463,15 @@
         </include>
         <onleft>105</onleft>
         <onback>105</onback>
+        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetListURL]</content>
         <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
-        <ondown condition="Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
-        <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
-        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetListURL]</content>
+        <ondown condition="Integer.IsGreater(Container(5700).NumItems,0)">5700</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
       </control>
       <control type="label">
         <left>4</left>
@@ -441,10 +489,56 @@
       <top>707</top>
       <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
       <include content="MDMHomeRailMotion">
-        <param name="rail" value="5100" />
+        <param name="rail" value="5700" />
         <param name="shift" value="-17" />
         <param name="after_next" value="true" />
         <param name="shift_with_next" value="-189" />
+      </include>
+      <control type="label">
+        <left>0</left>
+        <top>0</top>
+        <width>1400</width>
+        <height>31</height>
+        <font>font27</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <label>Christmas films</label>
+      </control>
+      <control type="list" id="5700">
+        <include content="MDMHomeRailLayout">
+          <param name="rail" value="5700" />
+        </include>
+        <onleft>116</onleft>
+        <onback>116</onback>
+        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetChristmasURL]</content>
+        <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
+        <ondown condition="Integer.IsGreater(Container(5100).NumItems,0)">5100</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
+        <ondown condition="!Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
+      </control>
+      <control type="label">
+        <left>4</left>
+        <top>53</top>
+        <width>1250</width>
+        <height>40</height>
+        <font>font10</font>
+        <textcolor>FFA7A7B0</textcolor>
+        <label>No films to show yet.</label>
+        <visible>!Container(5700).IsUpdating + Integer.IsEqual(Container(5700).NumItems,0)</visible>
+      </control>
+    </control>
+    <control type="group">
+      <left>420</left>
+      <top>879</top>
+      <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
+      <include content="MDMHomeRailMotion">
+        <param name="rail" value="5100" />
+        <param name="shift" value="-189" />
+        <param name="after_next" value="true" />
+        <param name="shift_with_next" value="-361" />
       </include>
       <control type="label">
         <left>0</left>
@@ -461,14 +555,15 @@
         </include>
         <onleft>100</onleft>
         <onback>100</onback>
+        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetMovieURL]</content>
         <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5700).NumItems,0)">5700</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
         <ondown condition="Integer.IsGreater(Container(5200).NumItems,0)">5200</ondown>
         <ondown condition="!Integer.IsGreater(Container(5200).NumItems,0)">noop</ondown>
-        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetMovieURL]</content>
       </control>
       <control type="label">
         <left>4</left>
@@ -483,13 +578,13 @@
     </control>
     <control type="group">
       <left>420</left>
-      <top>879</top>
+      <top>1051</top>
       <animation effect="slide" end="0,172" time="0" condition="$EXP[mdm_home_has_next]">Conditional</animation>
       <include content="MDMHomeRailMotion">
         <param name="rail" value="5200" />
-        <param name="shift" value="-189" />
+        <param name="shift" value="-361" />
         <param name="after_next" value="true" />
-        <param name="shift_with_next" value="-361" />
+        <param name="shift_with_next" value="-533" />
       </include>
       <control type="label">
         <left>0</left>
@@ -506,14 +601,15 @@
         </include>
         <onleft>101</onleft>
         <onback>101</onback>
+        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetTVURL]</content>
         <onup condition="!String.IsEmpty(Window(home).Property(mdm_preview_active))">SetProperty(mdm_preview_fullscreen,$INFO[Window(home).Property(mdm_preview_active)],home)</onup>
         <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + Integer.IsGreater(Container(5100).NumItems,0)">5100</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
-        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + Integer.IsGreater(Container(5700).NumItems,0)">5700</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + Integer.IsGreater(Container(5400).NumItems,0)">5400</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + Integer.IsGreater(Container(5500).NumItems,0)">5500</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + Integer.IsGreater(Container(5300).NumItems,0)">5300</onup>
+        <onup condition="String.IsEmpty(Window(home).Property(mdm_preview_active)) + !Integer.IsGreater(Container(5100).NumItems,0) + !Integer.IsGreater(Container(5700).NumItems,0) + !Integer.IsGreater(Container(5400).NumItems,0) + !Integer.IsGreater(Container(5500).NumItems,0) + !Integer.IsGreater(Container(5300).NumItems,0)">noop</onup>
         <ondown>noop</ondown>
-        <content target="videos" limit="12" browse="never">$VAR[MDMWidgetTVURL]</content>
       </control>
       <control type="label">
         <left>4</left>
@@ -527,11 +623,11 @@
       </control>
     </control>
   </include>
-
   <variable name="MDMFeaturedSection">
     <value condition="[Control.HasFocus(103) | Control.HasFocus(5300)] + Integer.IsGreater(Container(5300).NumItems,0)">CONTINUE WATCHING</value>
     <value condition="[Control.HasFocus(114) | Control.HasFocus(5500)] + $EXP[mdm_home_has_next]">NEXT EPISODES</value>
     <value condition="[Control.HasFocus(105) | Control.HasFocus(5400)] + Integer.IsGreater(Container(5400).NumItems,0)">$VAR[MDMHomeListLabel]</value>
+    <value condition="[Control.HasFocus(116) | Control.HasFocus(5700)] + Integer.IsGreater(Container(5700).NumItems,0)">CHRISTMAS FILMS</value>
     <value condition="[Control.HasFocus(100) | Control.HasFocus(5100)] + Integer.IsGreater(Container(5100).NumItems,0)">TRENDING FILMS</value>
     <value condition="[Control.HasFocus(101) | Control.HasFocus(5200)] + Integer.IsGreater(Container(5200).NumItems,0)">TRENDING TV</value>
     <value>FEATURED</value>
@@ -540,11 +636,13 @@
     <value condition="Control.HasFocus(5300)">$INFO[Container(5300).ListItem.Label]</value>
     <value condition="Control.HasFocus(5500)">$INFO[Container(5500).ListItem.Label]</value>
     <value condition="Control.HasFocus(5400)">$INFO[Container(5400).ListItem.Label]</value>
+    <value condition="Control.HasFocus(5700)">$INFO[Container(5700).ListItem.Label]</value>
     <value condition="Control.HasFocus(5100)">$INFO[Container(5100).ListItem.Label]</value>
     <value condition="Control.HasFocus(5200)">$INFO[Container(5200).ListItem.Label]</value>
     <value condition="Control.HasFocus(103) + Integer.IsGreater(Container(5300).NumItems,0)">$INFO[Container(5300).ListItem.Label]</value>
     <value condition="Control.HasFocus(114) + Integer.IsGreater(Container(5500).NumItems,0)">$INFO[Container(5500).ListItem.Label]</value>
     <value condition="Control.HasFocus(105) + Integer.IsGreater(Container(5400).NumItems,0)">$INFO[Container(5400).ListItem.Label]</value>
+    <value condition="Control.HasFocus(116) + Integer.IsGreater(Container(5700).NumItems,0)">$INFO[Container(5700).ListItem.Label]</value>
     <value condition="Control.HasFocus(100) + Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Label]</value>
     <value condition="Control.HasFocus(101) + Integer.IsGreater(Container(5200).NumItems,0)">$INFO[Container(5200).ListItem.Label]</value>
     <value condition="Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Label]</value>
@@ -557,11 +655,13 @@
     <value condition="Control.HasFocus(5300)">$INFO[Container(5300).ListItem.Plot]</value>
     <value condition="Control.HasFocus(5500)">$INFO[Container(5500).ListItem.Plot]</value>
     <value condition="Control.HasFocus(5400)">$INFO[Container(5400).ListItem.Plot]</value>
+    <value condition="Control.HasFocus(5700)">$INFO[Container(5700).ListItem.Plot]</value>
     <value condition="Control.HasFocus(5100)">$INFO[Container(5100).ListItem.Plot]</value>
     <value condition="Control.HasFocus(5200)">$INFO[Container(5200).ListItem.Plot]</value>
     <value condition="Control.HasFocus(103) + Integer.IsGreater(Container(5300).NumItems,0)">$INFO[Container(5300).ListItem.Plot]</value>
     <value condition="Control.HasFocus(114) + Integer.IsGreater(Container(5500).NumItems,0)">$INFO[Container(5500).ListItem.Plot]</value>
     <value condition="Control.HasFocus(105) + Integer.IsGreater(Container(5400).NumItems,0)">$INFO[Container(5400).ListItem.Plot]</value>
+    <value condition="Control.HasFocus(116) + Integer.IsGreater(Container(5700).NumItems,0)">$INFO[Container(5700).ListItem.Plot]</value>
     <value condition="Control.HasFocus(100) + Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Plot]</value>
     <value condition="Control.HasFocus(101) + Integer.IsGreater(Container(5200).NumItems,0)">$INFO[Container(5200).ListItem.Plot]</value>
     <value condition="Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Plot]</value>
@@ -574,11 +674,13 @@
     <value condition="Control.HasFocus(5300)">$INFO[Container(5300).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(5500)">$INFO[Container(5500).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(5400)">$INFO[Container(5400).ListItem.Art(fanart)]</value>
+    <value condition="Control.HasFocus(5700)">$INFO[Container(5700).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(5100)">$INFO[Container(5100).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(5200)">$INFO[Container(5200).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(103) + Integer.IsGreater(Container(5300).NumItems,0)">$INFO[Container(5300).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(114) + Integer.IsGreater(Container(5500).NumItems,0)">$INFO[Container(5500).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(105) + Integer.IsGreater(Container(5400).NumItems,0)">$INFO[Container(5400).ListItem.Art(fanart)]</value>
+    <value condition="Control.HasFocus(116) + Integer.IsGreater(Container(5700).NumItems,0)">$INFO[Container(5700).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(100) + Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Art(fanart)]</value>
     <value condition="Control.HasFocus(101) + Integer.IsGreater(Container(5200).NumItems,0)">$INFO[Container(5200).ListItem.Art(fanart)]</value>
     <value condition="Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Art(fanart)]</value>
@@ -591,11 +693,13 @@
     <value condition="Control.HasFocus(5300)">$INFO[Container(5300).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(5500)">$INFO[Container(5500).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(5400)">$INFO[Container(5400).ListItem.Art(poster)]</value>
+    <value condition="Control.HasFocus(5700)">$INFO[Container(5700).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(5100)">$INFO[Container(5100).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(5200)">$INFO[Container(5200).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(103) + Integer.IsGreater(Container(5300).NumItems,0)">$INFO[Container(5300).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(114) + Integer.IsGreater(Container(5500).NumItems,0)">$INFO[Container(5500).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(105) + Integer.IsGreater(Container(5400).NumItems,0)">$INFO[Container(5400).ListItem.Art(poster)]</value>
+    <value condition="Control.HasFocus(116) + Integer.IsGreater(Container(5700).NumItems,0)">$INFO[Container(5700).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(100) + Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Art(poster)]</value>
     <value condition="Control.HasFocus(101) + Integer.IsGreater(Container(5200).NumItems,0)">$INFO[Container(5200).ListItem.Art(poster)]</value>
     <value condition="Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Art(poster)]</value>
@@ -608,11 +712,13 @@
     <value condition="Control.HasFocus(5300)">$INFO[Container(5300).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(5500)">$INFO[Container(5500).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(5400)">$INFO[Container(5400).ListItem.Art(thumb)]</value>
+    <value condition="Control.HasFocus(5700)">$INFO[Container(5700).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(5100)">$INFO[Container(5100).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(5200)">$INFO[Container(5200).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(103) + Integer.IsGreater(Container(5300).NumItems,0)">$INFO[Container(5300).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(114) + Integer.IsGreater(Container(5500).NumItems,0)">$INFO[Container(5500).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(105) + Integer.IsGreater(Container(5400).NumItems,0)">$INFO[Container(5400).ListItem.Art(thumb)]</value>
+    <value condition="Control.HasFocus(116) + Integer.IsGreater(Container(5700).NumItems,0)">$INFO[Container(5700).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(100) + Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Art(thumb)]</value>
     <value condition="Control.HasFocus(101) + Integer.IsGreater(Container(5200).NumItems,0)">$INFO[Container(5200).ListItem.Art(thumb)]</value>
     <value condition="Integer.IsGreater(Container(5100).NumItems,0)">$INFO[Container(5100).ListItem.Art(thumb)]</value>
@@ -639,6 +745,10 @@
   </variable>
   <variable name="MDMWidgetListURL">
     <value condition="Skin.HasSetting(device_mdm_artwork) + System.AddonIsEnabled(plugin.video.mdm.flix) + System.AddonIsEnabled(script.mdm.core) + System.AddonIsEnabled(script.mdm.link) + !String.IsEmpty(Window(home).Property(mdm_widget_mode))">plugin://plugin.video.mdm.flix/?action=skin_widget&amp;row=my_list&amp;mode=$INFO[Window(home).Property(mdm_widget_mode)]&amp;revision=$INFO[Window(home).Property(mdm_home_my_list_revision)]</value>
+    <value />
+  </variable>
+  <variable name="MDMWidgetChristmasURL">
+    <value condition="Skin.HasSetting(device_mdm_artwork) + System.AddonIsEnabled(plugin.video.mdm.flix) + System.AddonIsEnabled(script.mdm.core) + System.AddonIsEnabled(script.mdm.link) + !String.IsEmpty(Window(home).Property(mdm_widget_mode))">plugin://plugin.video.mdm.flix/?action=skin_widget&amp;row=christmas&amp;media_type=movie&amp;mode=$INFO[Window(home).Property(mdm_widget_mode)]&amp;artwork=$INFO[Window(home).Property(mdm_artwork_revision)]</value>
     <value />
   </variable>
 </includes>

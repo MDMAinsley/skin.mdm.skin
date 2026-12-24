@@ -145,7 +145,7 @@
         <aligny>center</aligny>
         <focusedcolor>$VAR[MDMHomeAccentText]</focusedcolor>
         <onup>105</onup>
-        <ondown>100</ondown>
+        <ondown>116</ondown>
         <onleft>102</onleft>
         <onback>103</onback>
         <texturefocus colordiffuse="$VAR[MDMHomeAccent]">colors/white.png</texturefocus>
@@ -165,7 +165,7 @@
         <aligny>center</aligny>
         <focusedcolor>$VAR[MDMHomeAccentText]</focusedcolor>
         <onup>105</onup>
-        <ondown>100</ondown>
+        <ondown>116</ondown>
         <onleft>102</onleft>
         <onright>noop</onright>
         <onback>103</onback>
@@ -173,9 +173,29 @@
         <texturenofocus colordiffuse="BB202024">colors/white.png</texturenofocus>
         <onclick>RunScript(special://skin/default.py,recent_searches)</onclick>
       </control>
-      <control type="button" id="100">
+      <control type="button" id="116">
         <left>60</left>
         <top>415</top>
+        <width>340</width>
+        <height>57</height>
+        <label>Christmas films</label>
+        <font>font13</font>
+        <textoffsetx>20</textoffsetx>
+        <aligny>center</aligny>
+        <focusedcolor>$VAR[MDMHomeAccentText]</focusedcolor>
+        <onup>102</onup>
+        <ondown>100</ondown>
+        <onleft>116</onleft>
+        <onback>103</onback>
+        <texturefocus colordiffuse="$VAR[MDMHomeAccent]">colors/white.png</texturefocus>
+        <texturenofocus colordiffuse="BB202024">colors/white.png</texturenofocus>
+        <onclick>RunScript(special://skin/default.py,movies_christmas)</onclick>
+        <onright condition="Skin.HasSetting(device_mdm_artwork) + Integer.IsGreater(Container(5700).NumItems,0)">5700</onright>
+        <onright condition="!Skin.HasSetting(device_mdm_artwork) | !Integer.IsGreater(Container(5700).NumItems,0)">noop</onright>
+      </control>
+      <control type="button" id="100">
+        <left>60</left>
+        <top>480</top>
         <width>340</width>
         <height>57</height>
         <label>Films</label>
@@ -183,7 +203,7 @@
         <textoffsetx>20</textoffsetx>
         <aligny>center</aligny>
         <focusedcolor>$VAR[MDMHomeAccentText]</focusedcolor>
-        <onup>102</onup>
+        <onup>116</onup>
         <ondown>101</ondown>
         <onleft>100</onleft>
         <onback>103</onback>
@@ -195,7 +215,7 @@
       </control>
       <control type="button" id="101">
         <left>60</left>
-        <top>480</top>
+        <top>545</top>
         <width>340</width>
         <height>57</height>
         <label>TV</label>
@@ -215,7 +235,7 @@
       </control>
       <control type="button" id="110">
         <left>60</left>
-        <top>570</top>
+        <top>635</top>
         <width>340</width>
         <height>57</height>
         <label>Refresh</label>
@@ -234,7 +254,7 @@
       </control>
       <control type="button" id="113">
         <left>60</left>
-        <top>635</top>
+        <top>700</top>
         <width>340</width>
         <height>57</height>
         <label>$VAR[MDMHomeRepositoryLabel]</label>
@@ -253,7 +273,7 @@
       </control>
       <control type="button" id="107">
         <left>60</left>
-        <top>700</top>
+        <top>765</top>
         <width>340</width>
         <height>57</height>
         <label>Settings</label>
@@ -272,7 +292,7 @@
       </control>
       <control type="button" id="112">
         <left>60</left>
-        <top>765</top>
+        <top>830</top>
         <width>340</width>
         <height>57</height>
         <label>Power</label>
@@ -292,7 +312,7 @@
       </control>
       <control type="button" id="111">
         <left>60</left>
-        <top>830</top>
+        <top>895</top>
         <width>340</width>
         <height>57</height>
         <label>Now playing</label>

@@ -42,7 +42,7 @@ FLIX_AVAILABLE = " + ".join(
 )
 HOME_ROUTES = {
     "continue_watching", "next_episodes", "library_home_list", "search", "recent_searches",
-    "movies", "tvshows",
+    "movies", "tvshows", "movies_christmas",
 }
 
 
