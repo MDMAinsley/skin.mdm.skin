@@ -14,6 +14,15 @@ def contrast(a,b):
 
 class Layout(unittest.TestCase):
     def setUp(self):self.inc=E.parse(ROOT/'xml/Includes_MDM.xml').getroot()
+    def test_trailer_loading_notice_is_passive_and_scoped_to_owned_loading(self):
+        notice=self.inc.find("include[@name='MDMTrailerLoadingNotice']")
+        self.assertIsNotNone(notice)
+        self.assertEqual(notice.find('control/visible').text,'!String.IsEmpty(Window(home).Property(mdm_trailer_loading))')
+        self.assertTrue(all(c.get('type') in ('image','label','group') for c in notice.iter('control')))
+        self.assertEqual(notice.find(".//control[@type='label']/label").text,'Trailer loading...')
+        for name in ('Home.xml','MDMTitlePanel.xml','DialogBusy.xml','DialogExtendedProgressBar.xml'):
+            self.assertIn('MDMTrailerLoadingNotice',(ROOT/'xml'/name).read_text(encoding='utf-8'))
+
     def test_all_xml_and_python_parse(self):
         for file in ROOT.rglob('*.xml'):
             if '.git' not in file.parts:E.parse(file)

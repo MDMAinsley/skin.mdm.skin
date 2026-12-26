@@ -210,7 +210,7 @@
       <height>340</height>
       <font>font13</font>
       <textcolor>grey</textcolor>
-      <label>Full gives you the cinematic home, artwork rows and five-second trailer previews.[CR][CR]Balanced keeps artwork and rows. Light simplifies artwork. Basic keeps a simple menu.[CR][CR]Auto follows your device recommendation.</label>
+      <label>Full gives you the cinematic home, artwork rows and five-second previews inside opened titles.[CR][CR]Balanced keeps artwork and rows. Light simplifies artwork. Basic keeps a simple menu.[CR][CR]Auto follows your device recommendation.</label>
     </control>
   </controls>
 </window>

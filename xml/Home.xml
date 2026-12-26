@@ -69,5 +69,6 @@
     </control>
     <include condition="!Skin.HasSetting(device_mdm_cinema)">MDMLegacyMenu</include>
     <include condition="Skin.HasSetting(device_mdm_cinema)">MDMNetflixMenu</include>
+  <include>MDMTrailerLoadingNotice</include>
   </controls>
 </window>

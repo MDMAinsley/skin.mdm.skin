@@ -280,5 +280,6 @@
       <animation effect="slide" start="-245,-35" end="0,0" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowOpen</animation>
       <animation effect="slide" start="0,0" end="-245,-35" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowClose</animation>
     </control>
+  <include>MDMTrailerLoadingNotice</include>
   </controls>
 </window>

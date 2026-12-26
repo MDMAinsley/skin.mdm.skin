@@ -73,5 +73,6 @@
 				<height>15</height>
 			</control>
 		</control>
-	</controls>
+	<include>MDMTrailerLoadingNotice</include>
+  </controls>
 </window>
