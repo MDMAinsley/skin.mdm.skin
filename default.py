@@ -21,6 +21,7 @@ REPOSITORIES = {
 }
 MDM_ADDONS = {
     "plugin.video.mdm.flix": "Flix",
+    "plugin.video.youtube": "YouTube (MDM Patched)",
     "script.mdm.core": "Core",
     "script.mdm.link": "Link",
     "script.mdm.conf": "Conf",
