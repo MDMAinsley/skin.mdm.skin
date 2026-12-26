@@ -62,3 +62,7 @@ Remove the home-only 175-pixel context-menu translation, which moved the menu af
 
 0.3.0 — 17 October 2026
 Device-local Resume/Start again, Continue Watching and watched/history controls. Only tagged MDM movie/episode video after AV start is observed; periodic checkpoints every 15 seconds, local progress by stable catalogue identity, no source URLs or network sync. Home has Continue Watching/My List shortcuts; Kodi favourites remain under Flix home. Saving personal lists/ratings remains separate. Movies/episodes under 60 seconds or unknown duration never auto-complete; known videos at >=90% are marked watched. Progress is device-local and excluded from current Conf portable builds. MDBList is the recommended future connected tracker; linking/sync and self-hosting are not implemented in this release.
+
+Home row order is supplied by Flix. Playback-only events no longer rebuild all
+rows; saved progress, list edits, recovered artwork and explicit Refresh still
+update their existing revision-based directory URLs.
