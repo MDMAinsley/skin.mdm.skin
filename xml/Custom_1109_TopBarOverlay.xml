@@ -188,7 +188,7 @@
 			<control type="group">
 				<animation effect="slide" end="90,0" time="0" condition="Skin.HasSetting(touchmode)">conditional</animation>
 				<control type="grouplist">
-					<visible>!String.IsEmpty(Player.Art(tvshow.clearlogo)) | !String.IsEmpty(Player.Art(clearlogo))</visible>
+					<visible>[!String.IsEmpty(Player.Art(tvshow.clearlogo)) | !String.IsEmpty(Player.Art(clearlogo))] + String.IsEmpty(Window(home).Property(mdm_player_title))</visible>
 					<top>10</top>
 					<left>20</left>
 					<right>400</right>
@@ -211,8 +211,8 @@
 				</control>
 				<control type="group">
 					<visible>!Window.IsActive(pvrosdchannels) + !Window.IsActive(pvrchannelguide)</visible>
-					<visible>String.IsEmpty(Player.Art(clearlogo))</visible>
-					<visible>String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+					<visible>String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Window(home).Property(mdm_player_title))</visible>
+					<visible>String.IsEmpty(Player.Art(tvshow.clearlogo)) | !String.IsEmpty(Window(home).Property(mdm_player_title))</visible>
 					<animation effect="fade" time="150">VisibleChange</animation>
 					<left>20</left>
 					<right>400</right>

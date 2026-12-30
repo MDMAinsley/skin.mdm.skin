@@ -338,7 +338,7 @@
         <top>750</top>
         <width>1610</width>
         <height>50</height>
-        <label>$INFO[VideoPlayer.TVShowTitle]  $INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, · E,]  $INFO[VideoPlayer.Title]</label>
+        <label>$VAR[MDMPlaybackHeading]</label>
         <font>font30</font>
         <textcolor>FFF5F3F8</textcolor>
       </control>

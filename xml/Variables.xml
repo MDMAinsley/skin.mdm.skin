@@ -427,6 +427,7 @@
 		<value>$INFO[ListItem.PictureDateTime]</value>
 	</variable>
 	<variable name="NowPlayingBreadcrumbsVar">
+		<value condition="!String.IsEmpty(Window(home).Property(mdm_player_title))">$INFO[Window(home).Property(mdm_player_title)]</value>
 		<value condition="MusicPlayer.Content(livetv) + Player.HasAudio">$INFO[MusicPlayer.Artist,, - ]$INFO[MusicPlayer.Title]</value>
 		<value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.Title]</value>
 		<value condition="VideoPlayer.Content(episodes) + Window.IsActive(fullscreenvideo)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Year, (,)]</value>
@@ -436,6 +437,7 @@
 		<value>$LOCALIZE[31000]...</value>
 	</variable>
 	<variable name="OSDSubLabelVar">
+		<value condition="!String.IsEmpty(Window(home).Property(mdm_player_episode))">$INFO[Window(home).Property(mdm_player_episode)]</value>
 		<value condition="Window.IsActive(visualisation) + Integer.IsGreater(Playlist.Length(music),1) + Integer.IsGreater(Playlist.Position(music),0)">$LOCALIZE[554] $INFO[Playlist.Position] / $INFO[Playlist.Length]</value>
 		<value condition="VideoPlayer.Content(musicvideos)">$VAR[NowPlayingSublabelVar,,[CR]]$INFO[player.chapter,[COLOR button_focus]$LOCALIZE[21396]: [/COLOR]]$INFO[Player.ChapterCount,/]$INFO[Player.ChapterName, - ]</value>
 		<value condition="VideoPlayer.Content(episodes) + !player.chaptercount + ![String.IsEmpty(VideoPlayer.Episode) | String.IsEmpty(VideoPlayer.Title)]">[COLOR button_focus][CAPITALIZE]$LOCALIZE[36906]:[/CAPITALIZE][/COLOR] $INFO[VideoPlayer.Season,S]$INFO[VideoPlayer.Episode,E]$INFO[VideoPlayer.Title, - ]</value>
@@ -2479,5 +2481,9 @@
 	<variable name="MDMPlayPauseText">
 		<value condition="Player.Paused">Play</value>
 		<value>Pause</value>
+	</variable>
+	<variable name="MDMPlaybackHeading">
+		<value condition="!String.IsEmpty(Window(home).Property(mdm_player_heading))">$INFO[Window(home).Property(mdm_player_heading)]</value>
+		<value>$INFO[VideoPlayer.TVShowTitle]  $INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, · E,]  $INFO[VideoPlayer.Title]</value>
 	</variable>
 </includes>
