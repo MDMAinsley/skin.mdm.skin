@@ -99,7 +99,7 @@ def open_flix(action):
             xbmcaddon.Addon(FLIX).openSettings()
         except RuntimeError:
             xbmcgui.Dialog().notification("MDM Flix", "Flix is unavailable. Try again shortly.")
-    elif action in ("library_home_list_choose", "recent_searches"):
+    elif action in ("library_home_list_choose", "recent_searches", "search"):
         xbmc.executebuiltin(f"RunPlugin({FLIX_URL}action={action})")
     else:
         query = action + ("&input=1" if action == "search" else "")

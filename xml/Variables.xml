@@ -2476,4 +2476,8 @@
 		<value condition="String.IsEqual(ListItem.Property(AudioCodec.30),wmav2)">WMAv2</value>
 		<value>$INFO[ListItem.Property(AudioCodec.30)]</value>
 	</variable>	
+	<variable name="MDMPlayPauseText">
+		<value condition="Player.Paused">Play</value>
+		<value>Pause</value>
+	</variable>
 </includes>
