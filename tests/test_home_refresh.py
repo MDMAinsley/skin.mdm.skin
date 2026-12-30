@@ -11,12 +11,11 @@ class HomeRefresh(unittest.TestCase):
     def test_progress_list_and_artwork_revisions_still_drive_refresh(self):
         xml=ET.parse(ROOT/'xml/Includes_MDM.xml')
         variables={e.get('name'):''.join(e.itertext()) for e in xml.findall('variable')}
-        for name in ('MDMWidgetContinueURL','MDMWidgetNextURL'):
-            self.assertIn('mdm_home_continue_revision',variables[name])
-        self.assertIn('mdm_home_my_list_revision',variables['MDMWidgetListURL'])
-        for name in ('MDMWidgetMovieURL','MDMWidgetTVURL','MDMWidgetChristmasURL'):
-            self.assertIn('mdm_artwork_revision',variables[name])
+        contracts={'MDMWidgetContinueURL':'continue','MDMWidgetNextURL':'next','MDMWidgetListURL':'my_list',
+                   'MDMWidgetMovieURL':'movie','MDMWidgetCinemasURL':'cinemas','MDMWidgetTVURL':'tv'}
+        for name,slot in contracts.items():
+            self.assertEqual(variables[name].strip(),'$INFO[Window(home).Property(mdm_home_row_'+slot+'_url)]')
     def test_skin_requires_flix_with_provider_order_support(self):
         root=ET.parse(ROOT/'addon.xml').getroot()
-        self.assertEqual(root.find('./requires/import[@addon="plugin.video.mdm.flix"]').get('version'),'0.17.49')
+        self.assertEqual(root.find('./requires/import[@addon="plugin.video.mdm.flix"]').get('version'),'0.17.50')
 if __name__=='__main__':unittest.main()

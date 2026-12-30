@@ -61,7 +61,7 @@ class Layout(unittest.TestCase):
             if name=='MDMBalancedHome':self.assertIsNotNone(node.find(".//control[@type='videowindow'][@id='5600']"))
             else:self.assertEqual(len(node.findall(".//control[@type='videowindow']")),6)
     def test_all_empty_row_combinations_route_to_nearest_populated_row(self):
-        order=(5300,5500,5400,5700,5100,5200)
+        order=(5300,5500,5400,5100,5700,5200)
         for layout in ('MDMCinemaHome','MDMBalancedHome'):
             node=self.inc.find(f"include[@name='{layout}']")
             for flags in product((False,True),repeat=6):
@@ -74,7 +74,7 @@ class Layout(unittest.TestCase):
                             condition=a.get('condition','True').replace('!String.IsEmpty(Window(home).Property(mdm_preview_active))','False').replace('String.IsEmpty(Window(home).Property(mdm_preview_active))','True')
                             condition=re.sub(r'(!?)Integer.IsGreater\(Container\((\d+)\).NumItems,0\)',lambda m:str(not values[int(m[2])] if m[1] else values[int(m[2])]),condition)
                             if all(bit.strip()=='True' for bit in condition.split(' + ')):matches.append(a.text)
-                        fallback='103' if layout=='MDMCinemaHome' and tag=='onup' else 'noop'
+                        fallback='103' if tag=='onup' else 'noop'
                         self.assertEqual(matches,[next((str(t) for t in targets if values[t]),fallback)],(layout,rid,tag,flags))
     def test_full_rails_bootstrap_before_collapsing_empty_rows(self):
         for group in self.inc.findall("include[@name='MDMCinemaHome']/control[@id='5800']/control"):

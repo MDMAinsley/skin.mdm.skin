@@ -1,5 +1,6 @@
 """Device-local MDM colour themes. Kodi owns loading and saving its colours."""
 import json
+import time
 from pathlib import Path
 
 import xbmc
@@ -18,8 +19,14 @@ def apply_theme(key, *, initial=False):
     xbmc.executebuiltin("Skin.SetBool(device_mdm_theme_ready)", True)
     request = dict(jsonrpc="2.0", id=1, method="Settings.SetSettingValue",
                    params=dict(setting="lookandfeel.skincolors", value="MDM-" + key + ".xml"))
+    home = xbmcgui.Window(10000)
+    saved = {key: home.getProperty(key) for key in ['mdm_home_rows_contract'] +
+             ['mdm_home_row_'+slot+'_url' for slot in ('continue','next','my_list','movie','cinemas','tv')]}
+    for key in saved:home.clearProperty(key)
+    home.setProperty('mdm_home_reload_revision', str(time.monotonic_ns()))
     response = json.loads(xbmc.executeJSONRPC(json.dumps(request)))
     if response.get("result") is not True:
+        for key, value in saved.items():home.setProperty(key, value)
         xbmc.executebuiltin("Skin.Reset(device_mdm_theme_ready)", True)
         if not initial:
             xbmcgui.Dialog().notification("MDM appearance", "Could not apply the theme. Please try again.")

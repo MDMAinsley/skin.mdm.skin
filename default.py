@@ -10,7 +10,8 @@ import xbmcgui
 import xbmcvfs
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "resources"))
-from adaptive import memory_mb, recommend
+from adaptive import memory_mb, recommend, full_recommendation
+from hardware import facts as hardware_facts
 from appearance import ensure_theme, choose_theme, apply_theme
 
 
@@ -36,7 +37,7 @@ FLIX_AVAILABLE = " + ".join(
 )
 HOME_ROUTES = {
     "continue_watching", "next_episodes", "library_home_list", "search", "recent_searches",
-    "movies", "tvshows", "movies_christmas",
+    "movies", "tvshows", "movies_cinemas",
 }
 
 
@@ -93,6 +94,15 @@ def wait_for_updates(*, startup=False):
 def open_flix(action):
     if not wait_for_updates():
         xbmcgui.Dialog().notification("MDM Flix", "Flix is unavailable. Check Add-ons or try again shortly.")
+        return
+    sections = {'continue_watching': 5300, 'next_episodes': 5500, 'library_home_list': 5400,
+                'movies': 5100, 'movies_cinemas': 5700, 'tvshows': 5200}
+    if action in sections and xbmc.getCondVisibility('Skin.HasSetting(device_mdm_artwork)'):
+        xbmcgui.Window(10000).setProperty('mdm_home_section_target', str(sections[action]))
+        return
+    if action in sections:
+        slot = {5300:'continue',5500:'next',5400:'my_list',5100:'movie',5700:'cinemas',5200:'tv'}[sections[action]]
+        xbmc.executebuiltin(f'RunPlugin({FLIX_URL}action=home_shelf&section={slot})')
         return
     if action == "flix_settings":
         try:
@@ -159,6 +169,15 @@ def repository_shortcut(action):
             xbmc.executebuiltin("ActivateWindow(addonbrowser)")
 
 
+def reset_home_rows():
+    window = xbmcgui.Window(10000)
+    window.clearProperty('mdm_home_rows_contract')
+    window.clearProperty('mdm_rows_ready')
+    window.setProperty('mdm_home_reload_revision', str(time.monotonic_ns()))
+    for slot in ('continue', 'next', 'my_list', 'movie', 'cinemas', 'tv'):
+        window.clearProperty('mdm_home_row_' + slot + '_url')
+
+
 def run():
     if xbmc.getSkinDir() != "skin.mdm.skin":
         return
@@ -167,6 +186,7 @@ def run():
         xbmc.executebuiltin("UpdateAddonRepos()")
         if wait_for_updates(startup=True):
             xbmc.executebuiltin(f"RunPlugin({FLIX_URL}action=mdblist_home_refresh)")
+        reset_home_rows()
         xbmc.executebuiltin("ReloadSkin()")
         return
     if action == "theme":
@@ -214,7 +234,6 @@ def run():
     set_trailer_key()
     window = xbmcgui.Window(10000)
     if not action:
-        window.clearProperty("mdm_rows_ready")
         if not wait_for_updates(startup=not window.getProperty("mdm_home_started")):
             window.setProperty("mdm_widget_mode", "")
             return
@@ -243,7 +262,11 @@ def run():
     except RuntimeError:
         light = True
     artwork_recommended, _ = recommend(memory, free, light)
-    preview_recommended = not light and memory is not None and memory >= 6144
+    hardware = hardware_facts(xbmc.getCondVisibility('System.Platform.Android'))
+    preview_recommended, reason = full_recommendation(memory, free, hardware, light)
+    window.setProperty('mdm_device_home_reason', reason)
+    window.setProperty('mdm_home_row_limit', '8' if memory is not None and memory < 3500 else '12')
+    artwork_recommended = artwork_recommended or preview_recommended
     automatic = ("Full" if preview_recommended else "Balanced") if artwork_recommended else "Basic"
     options = {
         "Auto": "Auto — recommended: " + automatic,
@@ -293,25 +316,15 @@ def run():
         for _ in range(10):
             if all(bool(xbmc.getCondVisibility(f"Skin.HasSetting({key})")) == value
                    for key, value in flags.items()):
+                reset_home_rows()
                 xbmc.executebuiltin("ReloadSkin()")
                 return
             if monitor.waitForAbort(0.05):
                 return
 
-    if effective == "Full" and not action:
-        # Hidden empty groups cannot initialize their directory providers.
-        # Keep the stack measurable while providers start, then collapse empty
-        # rows. Native list controls continue to own refresh/cache/loading.
-        ready_after = time.monotonic() + 1.5
-        deadline = ready_after + 10
-        rails = (5300, 5500, 5400, 5700, 5100, 5200)
-        while not monitor.abortRequested() and time.monotonic() < deadline:
-            updating = any(xbmc.getCondVisibility(f"Container({rail}).IsUpdating") for rail in rails)
-            if time.monotonic() >= ready_after and not updating:
-                break
-            if monitor.waitForAbort(0.1):
-                return
-        window.setProperty("mdm_rows_ready", "true")
+    # Flix's existing service owns the serial directory queue; no extra thread.
+    if effective != 'Basic':
+        window.setProperty('mdm_home_rows_contract', '2')
 
     if (not action and not xbmc.getCondVisibility("Player.HasMedia")
             and not xbmc.getCondVisibility("Skin.HasSetting(device_mdm_theme_setup)")):
