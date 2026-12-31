@@ -17,5 +17,5 @@ class HomeRefresh(unittest.TestCase):
             self.assertEqual(variables[name].strip(),'$INFO[Window(home).Property(mdm_home_row_'+slot+'_url)]')
     def test_skin_requires_flix_with_provider_order_support(self):
         root=ET.parse(ROOT/'addon.xml').getroot()
-        self.assertEqual(root.find('./requires/import[@addon="plugin.video.mdm.flix"]').get('version'),'0.17.50')
+        self.assertEqual(root.find('./requires/import[@addon="plugin.video.mdm.flix"]').get('version'),'0.17.51')
 if __name__=='__main__':unittest.main()
